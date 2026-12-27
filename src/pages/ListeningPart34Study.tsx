@@ -19,6 +19,7 @@ import { answerLabel, verdictMessage } from "../lib/announce";
 import { FocusLabel } from "../components/FocusLabel";
 import { MissReasonPicker } from "../components/MissReasonPicker";
 import { BridgePanel } from "../components/BridgePanel";
+import { SetGraphic } from "../components/SetGraphic";
 import { ShadowingPanel } from "../components/ShadowingPanel";
 
 const sets = listeningPart34Sets as ListeningPart34Set[];
@@ -164,6 +165,8 @@ export default function ListeningPart34Study({
           </div>
         )}
       </div>
+
+      <SetGraphic graphic={currentSet.graphic} />
 
       {currentQuestion && (
         <div className="relative mt-5 rounded-sm border border-(--color-line) bg-(--color-paper-raised) p-5">

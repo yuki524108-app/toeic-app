@@ -1,3 +1,4 @@
+import { SetGraphic } from "../SetGraphic";
 import { useState } from "react";
 import type {
   ListeningPart1Item,
@@ -13,6 +14,7 @@ import { useAudioPlayer } from "../../lib/useAudioPlayer";
 import { Announce } from "../Announce";
 import { answerLabel, verdictMessage } from "../../lib/announce";
 import { MissReasonPicker } from "../MissReasonPicker";
+import { Part1Image } from "../Part1Image";
 
 /** Part 1（写真描写）：写真（SVG）を見て、音声で流れる4つの英文から最も適切なものを選ぶ */
 export function Part1Card({
@@ -56,10 +58,7 @@ export function Part1Card({
           <p className="px-4 pt-4 text-xs font-medium tracking-wide text-(--color-muted)">
             Part 1 ・ 写真描写問題
           </p>
-          <div
-            className="mt-2 [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
-            dangerouslySetInnerHTML={{ __html: question.image }}
-          />
+          <Part1Image id={question.id} svg={question.image} className="mt-2" />
         </div>
       </div>
 
@@ -335,6 +334,8 @@ export function Part34Card({
           </div>
         )}
       </div>
+
+      <SetGraphic graphic={set.graphic} />
 
       <div className="relative mt-5 rounded-sm border border-(--color-line) bg-(--color-paper-raised) p-5">
         <BookmarkToggle

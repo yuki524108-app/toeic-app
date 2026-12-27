@@ -70,6 +70,59 @@ export async function getEnglishVoices(): Promise<SpeechSynthesisVoice[]> {
   return en.length > 0 ? en : voices;
 }
 
+/** 本番のリスニングで使われる4つの発音（米・英・豪・加） */
+const ACCENTS = ["en-us", "en-gb", "en-au", "en-ca"];
+/** 効果音のような声（主にApple端末）は学習に使わない */
+const NOVELTY = /^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|kathy|ralph|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley)\b/i;
+const FEMALE = /female|samantha|karen|moira|tessa|zira|susan|hazel|catherine|serena|kate|ava|allison|victoria|linda|heather|clara|libby|sonia|natasha|jenny|aria/i;
+const MALE = /\bmale|daniel|alex\b|aaron|arthur|gordon|oliver|david|mark|george|james|richard|liam|ryan|william|guy\b|tom\b|lee\b/i;
+
+const accentOf = (v: SpeechSynthesisVoice) => v.lang?.toLowerCase().replace("_", "-").slice(0, 5) ?? "";
+
+/** 文字列から決まる番号。同じ設問はいつも同じ発音になる */
+function hash(text: string): number {
+  let h = 0;
+  for (let i = 0; i < text.length; i++) h = (h * 31 + text.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+/**
+ * 端末にある声を発音ごとにまとめる（米英豪加の順）。
+ * 端末内の声があればそれだけを使う（通信が必要な声はオフラインで鳴らないため）。
+ */
+async function accentGroups(): Promise<SpeechSynthesisVoice[][]> {
+  const usable = (await loadVoices()).filter((v) => ACCENTS.includes(accentOf(v)) && !NOVELTY.test(v.name ?? ""));
+  const local = usable.filter((v) => v.localService !== false);
+  const list = local.length > 0 ? local : usable;
+  return ACCENTS.map((a) => list.filter((v) => accentOf(v) === a)).filter((g) => g.length > 0);
+}
+
+/** 1人で読む設問（Part 1・2）の声。該当する声がなければ既定の声（undefined） */
+async function voiceForText(seed: string): Promise<SpeechSynthesisVoice | undefined> {
+  const groups = await accentGroups();
+  return groups.length > 0 ? groups[hash(seed) % groups.length][0] : undefined;
+}
+
+/** 話者ごとの声。発音を順にずらし、Man / Woman は名前で性別が分かる声を優先し、同じ声の重複を避ける */
+async function castVoices(speakers: string[], seed: string): Promise<Map<string, SpeechSynthesisVoice>> {
+  let groups = await accentGroups();
+  if (groups.length === 0) groups = (await getEnglishVoices()).map((v) => [v]);
+  const cast = new Map<string, SpeechSynthesisVoice>();
+  if (groups.length === 0) return cast;
+  const start = hash(seed) % groups.length;
+  [...new Set(speakers)].forEach((speaker, i) => {
+    const rotated = groups.map((_, k) => groups[(start + i + k) % groups.length]).flat();
+    const want = /woman/i.test(speaker) ? FEMALE : /\bman\b/i.test(speaker) ? MALE : null;
+    const free = rotated.filter((v) => ![...cast.values()].includes(v));
+    const voice =
+      (want && (free.find((v) => want.test(v.name ?? "")) ?? rotated.find((v) => want.test(v.name ?? "")))) ||
+      free[0] ||
+      rotated[0];
+    cast.set(speaker, voice);
+  });
+  return cast;
+}
+
 /** 1つの英文を読み上げる。voiceを指定しない場合は既定の英語音声が使われる。再生完了/エラー/中断でresolveする。 */
 export function speak(
   text: string,
@@ -108,11 +161,13 @@ export async function speakSequence(
 ): Promise<void> {
   if (!isTTSSupported()) return;
   const pauseMs = options?.pauseMs ?? 700;
+  // 選択肢の並びが変わっても同じ声になるよう、並べ替えてから番号を決める
+  const voice = await voiceForText([...texts].sort().join("|"));
 
   for (let i = 0; i < texts.length; i++) {
     if (options?.stoppedRef?.current) return;
     options?.onSegmentStart?.(i);
-    await speak(texts[i], rate);
+    await speak(texts[i], rate, voice);
     if (options?.stoppedRef?.current) return;
     if (i < texts.length - 1) {
       await new Promise((r) => setTimeout(r, pauseMs));
@@ -138,12 +193,10 @@ export async function speakScript(
   if (!isTTSSupported()) return;
   const pauseMs = options?.pauseMs ?? 500;
 
-  const voices = await getEnglishVoices();
-  const uniqueSpeakers = [...new Set(lines.map((l) => l.speaker))];
-  const speakerVoice = new Map<string, SpeechSynthesisVoice>();
-  uniqueSpeakers.forEach((speaker, i) => {
-    speakerVoice.set(speaker, voices[i % voices.length]);
-  });
+  const speakerVoice = await castVoices(
+    lines.map((l) => l.speaker),
+    lines.map((l) => l.line).join("|")
+  );
 
   for (let i = 0; i < lines.length; i++) {
     if (options?.stoppedRef?.current) return;
@@ -157,18 +210,16 @@ export async function speakScript(
 }
 
 /**
- * 話者（Man / Woman など）に割り当てる声。speakScript と同じ割り当て（スクリプト内の話者の登場順に、声を順番に当てる）なので、
- * 1行ずつ再生しても、通しで再生したときと同じ声になる（シャドーイング練習。2.1.34）。
+ * 話者に割り当てる声。seed にスクリプトの全行を "|" でつないだ文字列を渡すと、
+ * speakScript の通し再生と同じ声になる（シャドーイング練習）。
  */
 export async function voiceForSpeaker(
   speakers: string[],
-  speaker: string
+  speaker: string,
+  seed = ""
 ): Promise<SpeechSynthesisVoice | undefined> {
-  const voices = await getEnglishVoices();
-  if (voices.length === 0) return undefined;
-  const unique = [...new Set(speakers)];
-  const i = Math.max(0, unique.indexOf(speaker));
-  return voices[i % voices.length];
+  const cast = await castVoices(speakers, seed);
+  return cast.get(speaker) ?? cast.values().next().value;
 }
 
 export function stopSpeaking(): void {

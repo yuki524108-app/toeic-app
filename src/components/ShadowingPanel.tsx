@@ -44,7 +44,7 @@ export function ShadowingPanel({ lines }: { lines: ShadowLine[] }) {
     runId.current += 1;
     const mine = runId.current;
     const line = lines[index];
-    const voice = await voiceForSpeaker(speakers, line.speaker ?? "");
+    const voice = await voiceForSpeaker(speakers, line.speaker ?? "", lines.map((l) => l.text).join("|"));
     for (let n = 0; n < times; n++) {
       if (runId.current !== mine) return;
       setPlaying(index);

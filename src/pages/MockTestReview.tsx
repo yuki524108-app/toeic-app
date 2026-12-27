@@ -1,8 +1,10 @@
+import { SetGraphic } from "../components/SetGraphic";
 import { Link, useParams } from "react-router-dom";
 import type { AppData, MockTestAnswerRecord } from "../types";
 import { findReviewContent } from "../lib/mockReview";
 import { isLegacyChoiceOrder, legacyToCurrentIndex } from "../lib/choiceOrder";
 import type { ReviewableContent } from "../lib/mockReview";
+import { Part1Image } from "../components/Part1Image";
 
 const CHOICE_LABELS = ["A", "B", "C", "D"] as const;
 
@@ -124,11 +126,10 @@ function MissedQuestionCard({
       <PassageBlock content={content} />
 
       {content.image && (
-        <div
-          className="mt-3 overflow-hidden rounded-sm border border-(--color-line) [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
-          dangerouslySetInnerHTML={{ __html: content.image }}
-        />
+        <Part1Image id={content.imageId} svg={content.image} className="mt-3 overflow-hidden rounded-sm border border-(--color-line)" />
       )}
+
+      <SetGraphic graphic={content.graphic} />
 
       {content.script && (
         <div className="mt-3 space-y-1.5 rounded-sm border border-(--color-line) bg-(--color-paper) p-3 text-sm leading-relaxed text-(--color-ink-soft)">

@@ -13,6 +13,7 @@ import { answerLabel, verdictMessage } from "../lib/announce";
 import { FocusLabel } from "../components/FocusLabel";
 import { MissReasonPicker } from "../components/MissReasonPicker";
 import { ShadowingPanel } from "../components/ShadowingPanel";
+import { Part1Image } from "../components/Part1Image";
 
 const items = listeningPart1Items as ListeningPart1Item[];
 const CHOICE_LABELS = ["A", "B", "C", "D"] as const;
@@ -123,10 +124,7 @@ export default function ListeningPart1Study({
           <p className="px-4 pt-4 text-xs font-medium tracking-wide text-(--color-muted)">
             Part 1 ・ 写真描写問題
           </p>
-          <div
-            className="mt-2 [&>svg]:block [&>svg]:w-full [&>svg]:h-auto"
-            dangerouslySetInnerHTML={{ __html: current.image }}
-          />
+          <Part1Image id={current.id} svg={current.image} className="mt-2" />
         </div>
       </div>
 

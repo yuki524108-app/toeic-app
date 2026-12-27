@@ -107,6 +107,7 @@ export type ListeningPart34Set = {
   questions: ListeningPart34Question[]; // 各セット3問
   scriptJa?: string[]; // script と同じ順・同じ行数の和訳
   vocab?: string[]; // 重要語句（"word：意味" 形式）
+  graphic?: { title: string; headers: string[]; rows: string[][]; chart?: "bar" }; // 図表問題で設問と一緒に表示する表
 };
 
 export type Part6Blank = {

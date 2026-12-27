@@ -4,6 +4,7 @@ import './index.css'
 import App from './App.tsx'
 import { ErrorBoundary } from './components/ErrorBoundary.tsx'
 import { registerSW } from 'virtual:pwa-register'
+import { requestPersistentStorage } from './lib/persist.ts'
 import { markUpdateAvailable } from './lib/appUpdate.ts'
 
 createRoot(document.getElementById('root')!).render(
@@ -21,3 +22,6 @@ const updateServiceWorker = registerSW({
     markUpdateAvailable(() => updateServiceWorker(true));
   },
 });
+
+// 学習データを、容量不足のときなどにブラウザが自動で消さないように頼む（対応していなければ何もしない）
+void requestPersistentStorage()

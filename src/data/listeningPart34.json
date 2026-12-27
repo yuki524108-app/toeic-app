@@ -16803,5 +16803,1087 @@
       "complimentary：無料の",
       "reschedule：日程を変更する"
     ]
+  },
+  {
+    "id": "l34-h01",
+    "partType": "part3",
+    "title": "会話：展示会の準備と納品の遅れ",
+    "script": [
+      {
+        "speaker": "Man",
+        "line": "Did the brochures for the trade show arrive?"
+      },
+      {
+        "speaker": "Woman",
+        "line": "Only half of them. The printer says the rest will ship Thursday."
+      },
+      {
+        "speaker": "Man",
+        "line": "Thursday? We're driving to the venue on Wednesday."
+      },
+      {
+        "speaker": "Woman",
+        "line": "Well, Kenji isn't going until Friday morning."
+      },
+      {
+        "speaker": "Man",
+        "line": "Good point. I'll ask him if he has room in his car."
+      }
+    ],
+    "questions": [
+      {
+        "id": "l34-h01-q1",
+        "question": "What does the woman mean when she says, \"Kenji isn't going until Friday morning\"?",
+        "choices": [
+          "A colleague can bring the remaining items.",
+          "A colleague will miss the entire event.",
+          "The schedule contains a mistake.",
+          "The departure should be postponed."
+        ],
+        "answer": 0,
+        "explanation": "残りは木曜発送なので、金曜に出る同僚なら運べる、という提案です。",
+        "level": 850,
+        "questionJa": "「健二さんが出るのは金曜の朝」とはどういう意味ですか。",
+        "choicesJa": [
+          "同僚が残りを持って来られる。",
+          "同僚がイベントを全部欠席する。",
+          "予定表に間違いがある。",
+          "出発を延期すべきだ。"
+        ],
+        "explanationDetail": "残りは木曜発送なので、金曜に出る同僚なら運べる、という提案です。"
+      },
+      {
+        "id": "l34-h01-q2",
+        "question": "What problem is being discussed?",
+        "choices": [
+          "A venue has been double-booked.",
+          "Part of an order has not been delivered.",
+          "A brochure contains a printing error.",
+          "A car needs to be repaired."
+        ],
+        "answer": 1,
+        "explanation": "\"Only half of them\" から分かります。",
+        "level": 800,
+        "questionJa": "何が問題になっていますか。",
+        "choicesJa": [
+          "会場が二重予約されている。",
+          "注文の一部が届いていない。",
+          "パンフレットに印刷ミスがある。",
+          "車の修理が必要である。"
+        ],
+        "explanationDetail": "\"Only half of them\" から分かります。"
+      },
+      {
+        "id": "l34-h01-q3",
+        "question": "What will the man probably do next?",
+        "choices": [
+          "Cancel an order with a printing company",
+          "Drive to the venue a day early",
+          "Design a new version of a brochure",
+          "Check whether a coworker has space in a vehicle"
+        ],
+        "answer": 3,
+        "explanation": "最後の発言 \"ask him if he has room in his car\" の言い換えです。",
+        "level": 850,
+        "questionJa": "男性は次に何をすると考えられますか。",
+        "choicesJa": [
+          "印刷会社の注文を取り消す",
+          "1日早く会場へ行く",
+          "パンフレットを作り直す",
+          "同僚の車に空きがあるか確認する"
+        ],
+        "explanationDetail": "最後の発言 \"ask him if he has room in his car\" の言い換えです。"
+      }
+    ],
+    "scriptJa": [
+      "展示会のパンフレットは届きましたか。",
+      "半分だけです。印刷会社は残りを木曜に発送するそうです。",
+      "木曜？ 水曜には車で会場に向かうのに。",
+      "でも、健二さんが出るのは金曜の朝ですよ。",
+      "確かに。車に積む余裕があるか聞いてみます。"
+    ],
+    "vocab": [
+      "venue：会場",
+      "ship：発送する",
+      "trade show：展示会"
+    ]
+  },
+  {
+    "id": "l34-h02",
+    "partType": "part3",
+    "title": "会話：採用面接の日程調整",
+    "script": [
+      {
+        "speaker": "Woman",
+        "line": "I've set up the second interview with Ms. Okafor for three o'clock on Monday."
+      },
+      {
+        "speaker": "Man",
+        "line": "Monday at three? Isn't that when the auditors are coming?"
+      },
+      {
+        "speaker": "Woman",
+        "line": "They moved their visit to next month. It was in this morning's memo."
+      },
+      {
+        "speaker": "Man",
+        "line": "I haven't even opened my inbox. I've been on calls since eight."
+      },
+      {
+        "speaker": "Woman",
+        "line": "In that case, you should also know the interview is in Room 5 now, not your office."
+      }
+    ],
+    "questions": [
+      {
+        "id": "l34-h02-q1",
+        "question": "Why does the man say, \"Isn't that when the auditors are coming?\"",
+        "choices": [
+          "To ask for help preparing documents",
+          "To suggest hiring an auditor",
+          "To point out a possible conflict",
+          "To complain about a delayed memo"
+        ],
+        "answer": 2,
+        "explanation": "面接と監査が重なると思っています。",
+        "level": 850,
+        "questionJa": "男性はなぜ監査担当者のことを口にしたのですか。",
+        "choicesJa": [
+          "書類の準備を手伝ってもらうため",
+          "監査担当者の採用を提案するため",
+          "予定が重なる可能性を指摘するため",
+          "回覧の遅れに不満を言うため"
+        ],
+        "explanationDetail": "面接と監査が重なると思っています。"
+      },
+      {
+        "id": "l34-h02-q2",
+        "question": "What does the man imply when he says, \"I haven't even opened my inbox\"?",
+        "choices": [
+          "His computer is not working properly.",
+          "He was unaware of a schedule change.",
+          "He wants the woman to send a message again.",
+          "He does not plan to attend an interview."
+        ],
+        "answer": 1,
+        "explanation": "回覧を読んでいないので、監査の延期を知りませんでした。",
+        "level": 900,
+        "questionJa": "「受信箱をまだ開けていない」は何を示していますか。",
+        "choicesJa": [
+          "パソコンが正常に動かない。",
+          "予定の変更を知らなかった。",
+          "女性にもう一度送ってほしい。",
+          "面接に出るつもりがない。"
+        ],
+        "explanationDetail": "回覧を読んでいないので、監査の延期を知りませんでした。"
+      },
+      {
+        "id": "l34-h02-q3",
+        "question": "What does the woman say has changed about the interview?",
+        "choices": [
+          "Its starting time",
+          "The candidate",
+          "The interviewer",
+          "Its location"
+        ],
+        "answer": 3,
+        "explanation": "\"in Room 5 now, not your office\" とあります。",
+        "level": 800,
+        "questionJa": "女性は面接の何が変わったと言っていますか。",
+        "choicesJa": [
+          "開始時刻",
+          "応募者",
+          "面接官",
+          "場所"
+        ],
+        "explanationDetail": "\"in Room 5 now, not your office\" とあります。"
+      }
+    ],
+    "scriptJa": [
+      "オカフォーさんの2次面接を月曜の3時に設定しました。",
+      "月曜の3時？ 監査担当者が来る時間では？",
+      "訪問は来月に変わりました。今朝の回覧にありました。",
+      "受信箱をまだ開けていません。8時からずっと電話で。",
+      "それなら、面接場所があなたの部屋ではなく5号室になったことも知っておいてください。"
+    ],
+    "vocab": [
+      "auditor：監査担当者",
+      "memo：回覧、社内連絡",
+      "inbox：受信箱"
+    ]
+  },
+  {
+    "id": "l34-h03",
+    "partType": "part3",
+    "title": "会話：ソフトウェア更新の相談",
+    "script": [
+      {
+        "speaker": "Man",
+        "line": "The vendor wants us to install the accounting update this week."
+      },
+      {
+        "speaker": "Woman",
+        "line": "This week? We close the books on Friday."
+      },
+      {
+        "speaker": "Man",
+        "line": "They say it only takes an hour."
+      },
+      {
+        "speaker": "Woman",
+        "line": "That's what they said last spring, and we lost two days."
+      },
+      {
+        "speaker": "Man",
+        "line": "All right. I'll tell them the following Monday, and I'll ask for a technician to be on site."
+      }
+    ],
+    "questions": [
+      {
+        "id": "l34-h03-q1",
+        "question": "What does the woman mean when she says, \"That's what they said last spring\"?",
+        "choices": [
+          "She agrees that the update is urgent.",
+          "She has forgotten an earlier meeting.",
+          "She doubts the vendor's time estimate.",
+          "She wants to repeat a successful process."
+        ],
+        "answer": 2,
+        "explanation": "前回は「1時間」のはずが2日かかりました。",
+        "level": 900,
+        "questionJa": "「去年の春もそう言った」とはどういう意味ですか。",
+        "choicesJa": [
+          "更新が急ぎだと同意している。",
+          "以前の会議を忘れた。",
+          "業者の所要時間の見積もりを疑っている。",
+          "うまくいった手順を繰り返したい。"
+        ],
+        "explanationDetail": "前回は「1時間」のはずが2日かかりました。"
+      },
+      {
+        "id": "l34-h03-q2",
+        "question": "What department do the speakers most likely work in?",
+        "choices": [
+          "Marketing",
+          "Shipping",
+          "Accounting",
+          "Human resources"
+        ],
+        "answer": 2,
+        "explanation": "会計ソフトの更新と \"close the books\" から推測できます。",
+        "level": 850,
+        "questionJa": "話し手はどの部署で働いていると考えられますか。",
+        "choicesJa": [
+          "マーケティング",
+          "発送",
+          "経理",
+          "人事"
+        ],
+        "explanationDetail": "会計ソフトの更新と \"close the books\" から推測できます。"
+      },
+      {
+        "id": "l34-h03-q3",
+        "question": "What will the man request?",
+        "choices": [
+          "A discount on the software",
+          "On-site technical support",
+          "A shorter contract",
+          "Additional training materials"
+        ],
+        "answer": 1,
+        "explanation": "\"a technician to be on site\" の言い換えです。",
+        "level": 800,
+        "questionJa": "男性は何を依頼しますか。",
+        "choicesJa": [
+          "ソフトの値引き",
+          "現地での技術支援",
+          "契約期間の短縮",
+          "追加の研修資料"
+        ],
+        "explanationDetail": "\"a technician to be on site\" の言い換えです。"
+      }
+    ],
+    "scriptJa": [
+      "業者は今週中に会計ソフトを更新してほしいそうです。",
+      "今週？ 金曜は帳簿の締めですよ。",
+      "1時間で終わると言っています。",
+      "去年の春もそう言って、2日つぶれました。",
+      "分かりました。翌週の月曜にすると伝えて、技術者の立ち会いも頼みます。"
+    ],
+    "vocab": [
+      "close the books：帳簿を締める",
+      "vendor：業者",
+      "on site：現地で"
+    ]
+  },
+  {
+    "id": "l34-h04",
+    "partType": "part4",
+    "title": "社内アナウンス：エレベーター工事",
+    "script": [
+      {
+        "speaker": "Speaker",
+        "line": "Before you head out, a quick word about next week. The east elevator will be out of service from Monday through Wednesday. I know what you're thinking: the west one is slow enough already. So the loading dock elevator, which is normally for deliveries only, will be open to staff during those three days. Please bring your ID badge, because the door to that area stays locked. And if you have a large shipment arriving, try to move it to Thursday."
+      }
+    ],
+    "questions": [
+      {
+        "id": "l34-h04-q1",
+        "question": "What does the speaker mean when saying, \"the west one is slow enough already\"?",
+        "choices": [
+          "The speaker understands a concern listeners may have.",
+          "The speaker wants the west elevator replaced first.",
+          "The speaker is recommending that staff take the stairs.",
+          "The speaker is reporting a new mechanical failure."
+        ],
+        "answer": 0,
+        "explanation": "不安を先回りして述べ、直後に代わりの手段を示しています。",
+        "level": 900,
+        "questionJa": "「西側はただでさえ遅い」とはどういう意味ですか。",
+        "choicesJa": [
+          "聞き手が抱きそうな不安を理解している。",
+          "西側を先に交換してほしい。",
+          "階段を使うよう勧めている。",
+          "新しい故障を報告している。"
+        ],
+        "explanationDetail": "不安を先回りして述べ、直後に代わりの手段を示しています。"
+      },
+      {
+        "id": "l34-h04-q2",
+        "question": "What should listeners bring to use an alternative elevator?",
+        "choices": [
+          "A delivery receipt",
+          "An identification badge",
+          "A signed request form",
+          "A temporary key"
+        ],
+        "answer": 1,
+        "explanation": "\"Please bring your ID badge\" とあります。",
+        "level": 800,
+        "questionJa": "代わりのエレベーターを使うには何が必要ですか。",
+        "choicesJa": [
+          "配送の受領書",
+          "社員証",
+          "署名した申請書",
+          "仮の鍵"
+        ],
+        "explanationDetail": "\"Please bring your ID badge\" とあります。"
+      },
+      {
+        "id": "l34-h04-q3",
+        "question": "What are some listeners asked to do?",
+        "choices": [
+          "Reschedule large deliveries",
+          "Work from home for three days",
+          "Unlock a door each morning",
+          "Report slow elevators"
+        ],
+        "answer": 0,
+        "explanation": "\"move it to Thursday\" の言い換えです。",
+        "level": 850,
+        "questionJa": "一部の聞き手は何を頼まれていますか。",
+        "choicesJa": [
+          "大きな配送の日程を変える",
+          "3日間在宅勤務する",
+          "毎朝扉の鍵を開ける",
+          "遅いエレベーターを報告する"
+        ],
+        "explanationDetail": "\"move it to Thursday\" の言い換えです。"
+      }
+    ],
+    "scriptJa": [
+      "帰る前に来週の件を少し。東側エレベーターは月曜から水曜まで使えません。皆さん思ったでしょう、西側はただでさえ遅いと。そこで、通常は配送専用の搬入口エレベーターを、この3日間は社員も使えます。その区画の扉は施錠されたままなので社員証を持参してください。大きな荷物が届く予定の方は、木曜に変更してください。"
+    ],
+    "vocab": [
+      "out of service：使用停止中",
+      "loading dock：搬入口",
+      "shipment：荷物、積荷"
+    ]
+  },
+  {
+    "id": "l34-h05",
+    "partType": "part4",
+    "title": "留守番電話：内装工事の見積もり",
+    "script": [
+      {
+        "speaker": "Speaker",
+        "line": "Hi, it's Dana from Northfield Interiors. I've finished the estimate for your reception area. The figure is higher than what we discussed, but before you react, look at page two. You mentioned that the current flooring is only three years old, so I've listed it separately. If you keep it, we're back within your budget. I'm at another site tomorrow, but I check messages at lunch. Let me know which way you'd like to go by Friday so I can reserve the painters."
+      }
+    ],
+    "questions": [
+      {
+        "id": "l34-h05-q1",
+        "question": "Why does the speaker say, \"before you react, look at page two\"?",
+        "choices": [
+          "To point out an error in an earlier estimate",
+          "To ask the listener to sign a document",
+          "To show that the schedule has changed",
+          "To indicate that the cost can be reduced"
+        ],
+        "answer": 3,
+        "explanation": "床を残せば予算内になります。",
+        "level": 900,
+        "questionJa": "話し手はなぜ「2ページ目を見て」と言うのですか。",
+        "choicesJa": [
+          "前の見積もりの誤りを指摘するため",
+          "書類への署名を頼むため",
+          "日程の変更を示すため",
+          "費用を下げられることを示すため"
+        ],
+        "explanationDetail": "床を残せば予算内になります。"
+      },
+      {
+        "id": "l34-h05-q2",
+        "question": "What can be inferred about the current flooring?",
+        "choices": [
+          "It may not need to be replaced.",
+          "It was installed by the speaker's company.",
+          "It was damaged by painters.",
+          "It is more expensive than the new option."
+        ],
+        "answer": 0,
+        "explanation": "\"If you keep it\" から、残す選択ができます。",
+        "level": 850,
+        "questionJa": "今の床について何が推測できますか。",
+        "choicesJa": [
+          "交換しなくてもよいかもしれない。",
+          "話し手の会社が施工した。",
+          "塗装業者が傷つけた。",
+          "新しい案より高価である。"
+        ],
+        "explanationDetail": "\"If you keep it\" から、残す選択ができます。"
+      },
+      {
+        "id": "l34-h05-q3",
+        "question": "What does the speaker want to do by reserving painters?",
+        "choices": [
+          "Lower the price of the flooring",
+          "Visit another site tomorrow",
+          "Secure workers for the project",
+          "Extend the deadline past Friday"
+        ],
+        "answer": 2,
+        "explanation": "金曜までの返事を求める理由です。",
+        "level": 800,
+        "questionJa": "塗装業者を押さえるのは何のためですか。",
+        "choicesJa": [
+          "床の値段を下げるため",
+          "明日別の現場へ行くため",
+          "工事の人手を確保するため",
+          "期限を金曜より延ばすため"
+        ],
+        "explanationDetail": "金曜までの返事を求める理由です。"
+      }
+    ],
+    "scriptJa": [
+      "ノースフィールド・インテリアのデイナです。受付エリアの見積もりができました。お話しした額より高いのですが、驚く前に2ページ目をご覧ください。今の床はまだ3年とのことでしたので、床は分けて記載しました。そのまま使えばご予算内に戻ります。明日は別の現場ですが、昼に伝言を確認します。塗装業者を押さえたいので、金曜までにどうするかお知らせください。"
+    ],
+    "vocab": [
+      "estimate：見積もり",
+      "flooring：床材",
+      "list separately：別に記載する"
+    ]
+  },
+  {
+    "id": "l34-g01",
+    "partType": "part3",
+    "title": "会話：研修の部屋選び（図表）",
+    "graphic": {
+      "title": "Meeting Rooms",
+      "headers": [
+        "Room",
+        "Seats",
+        "Projector"
+      ],
+      "rows": [
+        [
+          "Maple",
+          "8",
+          "No"
+        ],
+        [
+          "Cedar",
+          "16",
+          "Yes"
+        ],
+        [
+          "Birch",
+          "30",
+          "No"
+        ],
+        [
+          "Oak",
+          "40",
+          "Yes"
+        ]
+      ]
+    },
+    "script": [
+      {
+        "speaker": "Woman",
+        "line": "Have you booked a room for Thursday's training?"
+      },
+      {
+        "speaker": "Man",
+        "line": "Not yet. I have fourteen people signed up, so I was about to reserve one."
+      },
+      {
+        "speaker": "Woman",
+        "line": "Make that twenty. The six new hires in sales are joining. And the trainer will be showing slides."
+      },
+      {
+        "speaker": "Man",
+        "line": "Good thing you told me. I'll book it now and send everyone the new details."
+      }
+    ],
+    "questions": [
+      {
+        "id": "l34-g01-q1",
+        "question": "What are the speakers discussing?",
+        "choices": [
+          "Arrangements for a training session",
+          "A sales presentation to a client",
+          "The purchase of a new projector",
+          "Interviews for sales positions"
+        ],
+        "answer": 0,
+        "explanation": "冒頭で研修の部屋を話題にしています。",
+        "level": 800,
+        "questionJa": "何について話していますか。",
+        "choicesJa": [
+          "研修の手配",
+          "顧客向けの営業発表",
+          "プロジェクターの購入",
+          "営業職の面接"
+        ],
+        "explanationDetail": "冒頭で研修の部屋を話題にしています。"
+      },
+      {
+        "id": "l34-g01-q2",
+        "question": "Look at the graphic. Which room will the man most likely book?",
+        "choices": [
+          "Maple",
+          "Cedar",
+          "Birch",
+          "Oak"
+        ],
+        "answer": 3,
+        "explanation": "20人が入れて、スライド用のプロジェクターがある部屋はOakだけです。",
+        "level": 900,
+        "questionJa": "図を見てください。男性はどの部屋を予約すると考えられますか。",
+        "choicesJa": [
+          "メープル",
+          "シダー",
+          "バーチ",
+          "オーク"
+        ],
+        "explanationDetail": "20人が入れて、スライド用のプロジェクターがある部屋はOakだけです。"
+      },
+      {
+        "id": "l34-g01-q3",
+        "question": "What will the man send to the participants?",
+        "choices": [
+          "Copies of the slides",
+          "Updated information",
+          "A registration form",
+          "A list of new employees"
+        ],
+        "answer": 1,
+        "explanation": "\"send everyone the new details\" の言い換えです。",
+        "level": 800,
+        "questionJa": "男性は参加者に何を送りますか。",
+        "choicesJa": [
+          "スライドの写し",
+          "更新した情報",
+          "申込書",
+          "新入社員の一覧"
+        ],
+        "explanationDetail": "\"send everyone the new details\" の言い換えです。"
+      }
+    ],
+    "scriptJa": [
+      "木曜の研修の部屋は予約しましたか。",
+      "まだです。14人の申し込みがあるので、予約しようとしていました。",
+      "20人にしてください。営業の新人6人も参加します。講師はスライドを使います。",
+      "教えてもらって助かりました。すぐ予約して、全員に詳細を送ります。"
+    ],
+    "vocab": [
+      "sign up：申し込む",
+      "new hire：新入社員",
+      "reserve：予約する"
+    ]
+  },
+  {
+    "id": "l34-g02",
+    "partType": "part4",
+    "title": "駅の放送：乗り場の変更（図表）",
+    "graphic": {
+      "title": "Departures",
+      "headers": [
+        "Destination",
+        "Time",
+        "Platform"
+      ],
+      "rows": [
+        [
+          "Harbor City",
+          "10:05",
+          "1"
+        ],
+        [
+          "Northfield",
+          "10:20",
+          "2"
+        ],
+        [
+          "Lakeside",
+          "10:35",
+          "3"
+        ],
+        [
+          "Airport",
+          "10:50",
+          "4"
+        ]
+      ]
+    },
+    "script": [
+      {
+        "speaker": "Speaker",
+        "line": "Attention, passengers. Because of track maintenance, the train to Harbor City will not leave from its usual platform this morning. Please board it from the platform shown for the Lakeside train. The departure time has not changed. Station staff at the main stairs can help anyone with heavy luggage. We apologize for the inconvenience."
+      }
+    ],
+    "questions": [
+      {
+        "id": "l34-g02-q1",
+        "question": "What is the cause of the change?",
+        "choices": [
+          "Severe weather",
+          "A shortage of staff",
+          "Work on the tracks",
+          "A broken train door"
+        ],
+        "answer": 2,
+        "explanation": "\"track maintenance\" の言い換えです。",
+        "level": 800,
+        "questionJa": "変更の原因は何ですか。",
+        "choicesJa": [
+          "悪天候",
+          "人手不足",
+          "線路の作業",
+          "列車のドアの故障"
+        ],
+        "explanationDetail": "\"track maintenance\" の言い換えです。"
+      },
+      {
+        "id": "l34-g02-q2",
+        "question": "Look at the graphic. Which platform will the Harbor City train leave from?",
+        "choices": [
+          "Platform 1",
+          "Platform 2",
+          "Platform 3",
+          "Platform 4"
+        ],
+        "answer": 2,
+        "explanation": "レイクサイド行きの乗り場は3番です。",
+        "level": 850,
+        "questionJa": "図を見てください。ハーバーシティ行きはどの乗り場から出ますか。",
+        "choicesJa": [
+          "1番乗り場",
+          "2番乗り場",
+          "3番乗り場",
+          "4番乗り場"
+        ],
+        "explanationDetail": "レイクサイド行きの乗り場は3番です。"
+      },
+      {
+        "id": "l34-g02-q3",
+        "question": "According to the speaker, who can receive help from staff?",
+        "choices": [
+          "People who missed a train",
+          "People traveling to the airport",
+          "People buying tickets",
+          "People carrying heavy bags"
+        ],
+        "answer": 3,
+        "explanation": "\"heavy luggage\" の言い換えです。",
+        "level": 850,
+        "questionJa": "駅員の手伝いを受けられるのは誰ですか。",
+        "choicesJa": [
+          "列車に乗り遅れた人",
+          "空港へ行く人",
+          "切符を買う人",
+          "重い荷物を持つ人"
+        ],
+        "explanationDetail": "\"heavy luggage\" の言い換えです。"
+      }
+    ],
+    "scriptJa": [
+      "お客様にお知らせします。線路の保守のため、ハーバーシティ行きは今朝、通常の乗り場から発車しません。レイクサイド行きに表示されている乗り場からご乗車ください。発車時刻は変わりません。大きなお荷物の方は、中央階段の駅員がお手伝いします。ご不便をおかけします。"
+    ],
+    "vocab": [
+      "track maintenance：線路の保守",
+      "board：乗車する",
+      "inconvenience：不便"
+    ]
+  },
+  {
+    "id": "l34-g03",
+    "partType": "part3",
+    "title": "会話：移転したオフィス（図表）",
+    "graphic": {
+      "title": "Building Directory",
+      "headers": [
+        "Floor",
+        "Tenant"
+      ],
+      "rows": [
+        [
+          "2",
+          "Bright Dental"
+        ],
+        [
+          "3",
+          "Rivera Legal"
+        ],
+        [
+          "4",
+          "Sunway Travel"
+        ],
+        [
+          "5",
+          "Kato Design"
+        ]
+      ]
+    },
+    "script": [
+      {
+        "speaker": "Man",
+        "line": "Excuse me, I have a two o'clock appointment at Rivera Legal. I just want to confirm the floor."
+      },
+      {
+        "speaker": "Woman",
+        "line": "The sign hasn't been updated. They traded places with the travel agency last month."
+      },
+      {
+        "speaker": "Man",
+        "line": "I see. And is there somewhere I can get a coffee first? I'm quite early."
+      },
+      {
+        "speaker": "Woman",
+        "line": "There's a café across the street. Just show your visitor badge when you come back in."
+      }
+    ],
+    "questions": [
+      {
+        "id": "l34-g03-q1",
+        "question": "Who most likely is the woman?",
+        "choices": [
+          "A building receptionist",
+          "A travel agent",
+          "A lawyer",
+          "A café owner"
+        ],
+        "answer": 0,
+        "explanation": "階の案内と来客証の説明をしています。",
+        "level": 850,
+        "questionJa": "女性は誰だと考えられますか。",
+        "choicesJa": [
+          "ビルの受付係",
+          "旅行代理店の社員",
+          "弁護士",
+          "カフェの店主"
+        ],
+        "explanationDetail": "階の案内と来客証の説明をしています。"
+      },
+      {
+        "id": "l34-g03-q2",
+        "question": "Look at the graphic. Which floor will the man go to for his appointment?",
+        "choices": [
+          "The 2nd floor",
+          "The 3rd floor",
+          "The 4th floor",
+          "The 5th floor"
+        ],
+        "answer": 2,
+        "explanation": "旅行会社と入れ替わったので、法律事務所は4階です。",
+        "level": 900,
+        "questionJa": "図を見てください。男性は約束のために何階へ行きますか。",
+        "choicesJa": [
+          "2階",
+          "3階",
+          "4階",
+          "5階"
+        ],
+        "explanationDetail": "旅行会社と入れ替わったので、法律事務所は4階です。"
+      },
+      {
+        "id": "l34-g03-q3",
+        "question": "What does the man say about his arrival?",
+        "choices": [
+          "He came on the wrong day.",
+          "He is ahead of schedule.",
+          "He was delayed by traffic.",
+          "He forgot his badge."
+        ],
+        "answer": 1,
+        "explanation": "\"I'm quite early\" の言い換えです。",
+        "level": 800,
+        "questionJa": "男性は到着について何と言っていますか。",
+        "choicesJa": [
+          "日を間違えた。",
+          "予定より早い。",
+          "渋滞で遅れた。",
+          "来客証を忘れた。"
+        ],
+        "explanationDetail": "\"I'm quite early\" の言い換えです。"
+      }
+    ],
+    "scriptJa": [
+      "すみません、リベラ法律事務所に2時の約束があります。階を確認させてください。",
+      "案内板が更新されていません。先月、旅行会社と場所を入れ替えました。",
+      "分かりました。先にコーヒーを飲める場所はありますか。かなり早く着いたので。",
+      "通りの向かいにカフェがあります。戻るときは来客証を見せてください。"
+    ],
+    "vocab": [
+      "appointment：面会の約束",
+      "trade places：場所を入れ替える",
+      "visitor badge：来客証"
+    ]
+  },
+  {
+    "id": "l34-g04",
+    "partType": "part4",
+    "title": "会議の説明：苦情の内訳（グラフ）",
+    "graphic": {
+      "title": "Customer Complaints Last Quarter",
+      "headers": [
+        "Category",
+        "Cases"
+      ],
+      "chart": "bar",
+      "rows": [
+        [
+          "Late delivery",
+          "45"
+        ],
+        [
+          "Damaged items",
+          "30"
+        ],
+        [
+          "Billing errors",
+          "20"
+        ],
+        [
+          "Website problems",
+          "10"
+        ]
+      ]
+    },
+    "script": [
+      {
+        "speaker": "Speaker",
+        "line": "Let's look at last quarter's complaints. You'll be glad to hear that the biggest category is already being handled, since we switched to a new delivery company on the first of the month. That means this team can turn to the next largest one. I'd like each of you to visit the warehouse this week and watch how orders are packed. We'll compare notes on Friday."
+      }
+    ],
+    "questions": [
+      {
+        "id": "l34-g04-q1",
+        "question": "What did the company do at the start of the month?",
+        "choices": [
+          "It changed delivery companies.",
+          "It opened a new warehouse.",
+          "It redesigned its website.",
+          "It hired more billing staff."
+        ],
+        "answer": 0,
+        "explanation": "\"switched to a new delivery company\" の言い換えです。",
+        "level": 850,
+        "questionJa": "会社は月初めに何をしましたか。",
+        "choicesJa": [
+          "配送会社を変えた。",
+          "新しい倉庫を開いた。",
+          "ウェブサイトを作り直した。",
+          "請求担当を増やした。"
+        ],
+        "explanationDetail": "\"switched to a new delivery company\" の言い換えです。"
+      },
+      {
+        "id": "l34-g04-q2",
+        "question": "Look at the graphic. Which category will the team work on?",
+        "choices": [
+          "Late delivery",
+          "Damaged items",
+          "Billing errors",
+          "Website problems"
+        ],
+        "answer": 1,
+        "explanation": "最多の配達の遅れは対応中なので、次に多い商品の破損です。",
+        "level": 900,
+        "questionJa": "図を見てください。チームはどの分類に取り組みますか。",
+        "choicesJa": [
+          "配達の遅れ",
+          "商品の破損",
+          "請求の誤り",
+          "ウェブサイトの不具合"
+        ],
+        "explanationDetail": "最多の配達の遅れは対応中なので、次に多い商品の破損です。"
+      },
+      {
+        "id": "l34-g04-q3",
+        "question": "What are the listeners asked to do this week?",
+        "choices": [
+          "Telephone unhappy customers",
+          "Observe how orders are packed",
+          "Write a report about delivery fees",
+          "Test a new ordering page"
+        ],
+        "answer": 1,
+        "explanation": "\"watch how orders are packed\" の言い換えです。",
+        "level": 850,
+        "questionJa": "聞き手は今週何をするよう頼まれていますか。",
+        "choicesJa": [
+          "不満のある顧客に電話する",
+          "梱包の様子を観察する",
+          "配送料の報告書を書く",
+          "新しい注文ページを試す"
+        ],
+        "explanationDetail": "\"watch how orders are packed\" の言い換えです。"
+      }
+    ],
+    "scriptJa": [
+      "前四半期の苦情を見ましょう。最も多い分類は、月初めに配送会社を変えたので、すでに対応中です。そこでこのチームは、次に多いものに取り組めます。今週、各自で倉庫へ行き、注文品の梱包の様子を見てください。金曜に気づいた点を持ち寄ります。"
+    ],
+    "vocab": [
+      "complaint：苦情",
+      "switch to：〜に切り替える",
+      "compare notes：意見を持ち寄る"
+    ]
+  },
+  {
+    "id": "l34-g05",
+    "partType": "part3",
+    "title": "会話：改装の時期（グラフ）",
+    "graphic": {
+      "title": "Expected Museum Visitors",
+      "headers": [
+        "Month",
+        "Visitors"
+      ],
+      "chart": "bar",
+      "rows": [
+        [
+          "March",
+          "1200"
+        ],
+        [
+          "April",
+          "1800"
+        ],
+        [
+          "May",
+          "900"
+        ],
+        [
+          "June",
+          "1500"
+        ]
+      ]
+    },
+    "script": [
+      {
+        "speaker": "Woman",
+        "line": "We need to close the main gallery for a month to repaint it. I'd like to pick the time when we expect the fewest visitors."
+      },
+      {
+        "speaker": "Man",
+        "line": "I called the painters this morning. They're completely booked in that month."
+      },
+      {
+        "speaker": "Woman",
+        "line": "Then let's take the next quietest one."
+      },
+      {
+        "speaker": "Man",
+        "line": "All right. I'll confirm with them and put a notice on our website."
+      }
+    ],
+    "questions": [
+      {
+        "id": "l34-g05-q1",
+        "question": "Where do the speakers most likely work?",
+        "choices": [
+          "At a paint store",
+          "At a travel agency",
+          "At a museum",
+          "At a furniture factory"
+        ],
+        "answer": 2,
+        "explanation": "主展示室と来館者の話をしています。",
+        "level": 800,
+        "questionJa": "話し手はどこで働いていると考えられますか。",
+        "choicesJa": [
+          "塗料店",
+          "旅行代理店",
+          "博物館",
+          "家具工場"
+        ],
+        "explanationDetail": "主展示室と来館者の話をしています。"
+      },
+      {
+        "id": "l34-g05-q2",
+        "question": "Look at the graphic. When will the gallery most likely be closed?",
+        "choices": [
+          "March",
+          "April",
+          "May",
+          "June"
+        ],
+        "answer": 0,
+        "explanation": "最少の5月は業者が空いていないので、次に少ない3月です。",
+        "level": 900,
+        "questionJa": "図を見てください。展示室はいつ閉まると考えられますか。",
+        "choicesJa": [
+          "3月",
+          "4月",
+          "5月",
+          "6月"
+        ],
+        "explanationDetail": "最少の5月は業者が空いていないので、次に少ない3月です。"
+      },
+      {
+        "id": "l34-g05-q3",
+        "question": "What will the man put on the website?",
+        "choices": [
+          "A price list",
+          "A job posting",
+          "A photograph of the painters",
+          "An announcement"
+        ],
+        "answer": 3,
+        "explanation": "\"put a notice\" の言い換えです。",
+        "level": 800,
+        "questionJa": "男性はウェブサイトに何を載せますか。",
+        "choicesJa": [
+          "料金表",
+          "求人",
+          "塗装業者の写真",
+          "お知らせ"
+        ],
+        "explanationDetail": "\"put a notice\" の言い換えです。"
+      }
+    ],
+    "scriptJa": [
+      "主展示室を塗り直すため1か月閉める必要があります。来館者が一番少ない見込みの時期にしたいです。",
+      "今朝、塗装業者に電話しました。その月は予約でいっぱいです。",
+      "では、その次に少ない月にしましょう。",
+      "分かりました。業者に確定の連絡をして、ウェブサイトにお知らせを載せます。"
+    ],
+    "vocab": [
+      "gallery：展示室",
+      "be booked：予約で埋まっている",
+      "notice：お知らせ"
+    ]
   }
 ]

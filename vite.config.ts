@@ -34,6 +34,8 @@ export default defineConfig({
         // 画面（JS）・問題データ・CSS・アイコン・フォント（英数字の範囲）をあらかじめ保存し、オフラインで開けるようにする
         globPatterns: [
           '**/*.{js,css,html,svg,png,webmanifest}',
+          // Part 1 の写真（WebP）。オフラインでも見られるよう、あらかじめ保存する（1枚約40〜80kB）
+          'part1/*.webp',
           'assets/*-latin-wght-normal-*.woff2',
           'assets/*-latin-opsz-normal-*.woff2',
         ],

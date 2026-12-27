@@ -1,7 +1,9 @@
+import { SetGraphic } from "../SetGraphic";
 import type { ListeningPart1Item, ListeningPart2Question, ListeningPart34Set } from "../../types";
 import { isTTSSupported, speakScript, speakSequence } from "../../lib/tts";
 import { useAudioPlayer } from "../../lib/useAudioPlayer";
 import { AudioControls } from "../AudioControls";
+import { Part1Image } from "../Part1Image";
 
 const CHOICE_LABELS4 = ["A", "B", "C", "D"] as const;
 const CHOICE_LABELS3 = ["A", "B", "C"] as const;
@@ -36,10 +38,7 @@ export function ListeningPart1View({
         <p className="px-4 pt-4 text-xs font-medium tracking-wide text-(--color-muted)">
           Part 1 ・ 写真描写問題
         </p>
-        <div
-          className="mt-2 [&>svg]:block [&>svg]:h-auto [&>svg]:w-full"
-          dangerouslySetInnerHTML={{ __html: item.image }}
-        />
+        <Part1Image id={item.id} svg={item.image} className="mt-2" />
       </div>
 
       {ttsSupported ? (
@@ -201,6 +200,8 @@ export function ListeningPart34View({
           </div>
         )}
       </div>
+
+      <SetGraphic graphic={set.graphic} />
 
       <div className="mt-5 rounded-sm border border-(--color-line) bg-(--color-paper-raised) p-5">
         <p className="text-base leading-relaxed text-(--color-ink)">{question.question}</p>

@@ -39,8 +39,10 @@ export type ReviewableContent = {
   passageTitle3?: string;
   passageText3?: string;
   image?: string; // Part1のSVG
+  imageId?: string; // Part1の設問id（写真ファイルを引くのに使う）
   script?: ListeningScriptLine[]; // Part3・4
   setTitle?: string; // Part3・4のセットタイトル
+  graphic?: ListeningPart34Set["graphic"]; // Part3・4の図表問題の表
 };
 
 /** 模試の設問id・種別から、レビュー表示に必要な元データを引き当てる */
@@ -107,6 +109,7 @@ export function findReviewContent(
       correctAnswer: item.answer,
       explanation: item.explanation,
       image: item.image,
+      imageId: item.id,
     };
   }
 
@@ -132,6 +135,7 @@ export function findReviewContent(
           explanation: q.explanation,
           script: set.script,
           setTitle: set.title,
+          graphic: set.graphic,
         };
       }
     }

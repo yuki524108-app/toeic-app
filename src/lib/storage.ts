@@ -76,7 +76,21 @@ export function loadData(): AppData {
     if (parsed.dataVersion !== data.dataVersion) saveData(data); // 移行結果を保存
     return data;
   } catch {
+    keepDamagedData();
     return structuredClone(EMPTY_DATA);
+  }
+}
+
+/** 読めなかった保存データの退避先 */
+export const DAMAGED_KEY = `${STORAGE_KEY}:damaged`;
+
+/** 読めないデータは、次の保存で上書きされる前に別の場所へ写しておく（最初の1件を残す） */
+function keepDamagedData(): void {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw && localStorage.getItem(DAMAGED_KEY) === null) localStorage.setItem(DAMAGED_KEY, raw);
+  } catch {
+    // 退避できなくても、アプリは動かす
   }
 }
 

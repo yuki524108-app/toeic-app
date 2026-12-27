@@ -123,12 +123,12 @@
     "id": "l2011",
     "question": "Should we take the elevator or the stairs?",
     "choices": [
-      "The elevator is out of service.",
+      "The elevator was installed last year.",
       "Yes, we should go there together after the meeting ends.",
       "Let's take the stairs; it's only two floors."
     ],
     "answer": 2,
-    "explanation": "[質問] Should we take the elevator or the stairs?\n全訳: エレベーターと階段どちらを使いましょうか。\n\n[正解] (C) Let's take the stairs; it's only two floors.\n全訳: 階段にしましょう、たった2階分ですから。\n\n[ポイント] 選択疑問文には具体的にどちらかを選んで答えます。Bのように単純なYes/Noは応答として不十分です。ただしAのように暗に「エレベーターは使えない」と答える形も正解になり得ますが、ここではCがより直接的で自然です。\n\n[重要単語]\n・elevator：エレベーター\n・stairs：階段\n・floors：階（複数）",
+    "explanation": "[質問] Should we take the elevator or the stairs?\n全訳: エレベーターと階段どちらを使いましょうか。\n\n[正解] (C) Let's take the stairs; it's only two floors.\n全訳: 階段にしましょう、たった2階分ですから。\n\n[ポイント] 選択疑問文には具体的にどちらかを選んで答えます。Bのように単純なYes/Noは応答として不十分です。Aは「エレベーター」という語が出るだけで、どちらを選ぶかには答えていません。\n\n[重要単語]\n・elevator：エレベーター\n・stairs：階段\n・floors：階（複数）",
     "level": 500
   },
   {
@@ -149,7 +149,7 @@
     "choices": [
       "Actually, I submitted it this morning.",
       "I work about forty hours a week, including weekends.",
-      "The deadline is Friday."
+      "The timesheet template was updated last month."
     ],
     "answer": 0,
     "explanation": "[質問] You haven't submitted your timesheet yet, have you?\n全訳: まだ勤怠表を提出していませんよね。\n\n[正解] (A) Actually, I submitted it this morning.\n全訳: 実は今朝提出しました。\n\n[ポイント] 否定の付加疑問文にも通常通り答えます。「実は今朝提出しました」という応答が自然です。\n\n[重要単語]\n・submitted：提出した\n・morning：朝、午前",
@@ -1048,7 +1048,7 @@
     "question": "You attended the product launch, didn't you?",
     "choices": [
       "The launch is scheduled for June.",
-      "I read about the launch online.",
+      "The product comes in three colors.",
       "Yes, it was really impressive."
     ],
     "answer": 2,
@@ -1217,7 +1217,7 @@
     "choices": [
       "We're still waiting on their final approval.",
       "Denver is a large city with several of our regional offices.",
-      "The account manager is on leave."
+      "I'd like to open a new account next week."
     ],
     "answer": 0,
     "explanation": "[質問] What's the status of the Denver account?\n全訳: デンバーの案件の状況はどうなっていますか。\n\n[正解] (A) We're still waiting on their final approval.\n全訳: まだ先方の最終承認を待っています。\n\n[ポイント] 進捗状況を尋ねる質問には状況で答えます。\n\n[重要単語]\n・approval：承認\n・account：口座、取引先\n・waiting：待っている\n・final：最終的な",
@@ -1287,7 +1287,7 @@
     "id": "l2108",
     "question": "When is the best time to reach you tomorrow?",
     "choices": [
-      "I'll be in a meeting all morning.",
+      "I reached the office before nine today.",
       "Anytime after lunch works for me.",
       "My phone number hasn't changed."
     ],
@@ -1408,8 +1408,8 @@
     "question": "Why don't we ask Sarah for her opinion on this?",
     "choices": [
       "That's a good idea; let's call her now.",
-      "Sarah is out of the office today.",
-      "She gave her opinion last week."
+      "Sarah joined the sales team last year.",
+      "Her desk is on the third floor."
     ],
     "answer": 0,
     "explanation": "[質問] Why don't we ask Sarah for her opinion on this?\n全訳: この件についてサラに意見を聞いてみませんか。\n\n[正解] (A) That's a good idea; let's call her now.\n全訳: いい考えですね、今すぐ電話しましょう。\n\n[ポイント] 提案（Why don't we ~?）への応答として賛成する表現が自然です。\n\n[重要単語]\n・idea：考え、アイデア\n・call：電話、通話",
@@ -1612,7 +1612,7 @@
     "question": "Do you want to take the elevator or the stairs?",
     "choices": [
       "Let's just take the stairs; it's only two floors.",
-      "The elevator is out of service.",
+      "The elevator was installed last year.",
       "We're on the fourth floor."
     ],
     "answer": 0,
@@ -2657,7 +2657,7 @@
     "choices": [
       "The meeting is every Monday.",
       "You're right, I completely forgot.",
-      "I led it last week too."
+      "The weekly report is almost finished."
     ],
     "answer": 1,
     "explanation": "[質問] Isn't it your turn to lead the weekly meeting?\n全訳: 今週の定例会議はあなたが進行する番ではないですか。\n\n[正解] (B) You're right, I completely forgot.\n全訳: その通りですね、すっかり忘れていました。\n\n[ポイント] 否定疑問文への同意の応答です。\n\n[重要単語]\n・meeting：会議\n・right：正しい、すぐに\n・turn：順番、曲がる\n・lead：率いる、担当する",
@@ -4018,5 +4018,365 @@
     "answer": 2,
     "explanation": "[質問] What should we do if the printer jams again?\n全訳: プリンターがまた紙詰まりしたらどうしますか。\n\n[正解] (C) Let's just call maintenance.\n全訳: 保守担当に連絡しましょう。\n\n[ポイント] 対処法を尋ねる質問には解決策で答えます。\n\n[重要単語]\n・maintenance：保守、メンテナンス\n・printer：プリンター\n・call：電話、通話",
     "level": 500
+  },
+  {
+    "id": "l2336",
+    "question": "When will the renovation of the lobby be finished?",
+    "choices": [
+      "The lobby is on the ground floor, next to reception.",
+      "The contractor has stopped giving us dates.",
+      "I finished my lunch early."
+    ],
+    "answer": 1,
+    "explanation": "[質問] When will the renovation of the lobby be finished?\n全訳: ロビーの改装はいつ終わりますか。\n\n[正解] (B) The contractor has stopped giving us dates.\n全訳: 業者はもう日程を言わなくなりました。\n\n[ポイント] 時期は分からない、を事情で伝えています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 800
+  },
+  {
+    "id": "l2337",
+    "question": "Who's going to lead the client tour on Friday?",
+    "choices": [
+      "Didn't you get Monica's e-mail?",
+      "The tour takes about an hour.",
+      "Lead pipes were replaced last year."
+    ],
+    "answer": 0,
+    "explanation": "[質問] Who's going to lead the client tour on Friday?\n全訳: 金曜の顧客見学は誰が案内しますか。\n\n[正解] (A) Didn't you get Monica's e-mail?\n全訳: モニカのメールは届いていませんか。\n\n[ポイント] 「メールに書いてある」という意味の聞き返しです。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 850
+  },
+  {
+    "id": "l2338",
+    "question": "Should we book the caterer now or wait?",
+    "choices": [
+      "I read that book on the train this morning.",
+      "The waiter was very polite.",
+      "Their calendar fills up fast in December."
+    ],
+    "answer": 2,
+    "explanation": "[質問] Should we book the caterer now or wait?\n全訳: 仕出し業者は今予約しますか、待ちますか。\n\n[正解] (C) Their calendar fills up fast in December.\n全訳: あそこは12月の予定がすぐ埋まります。\n\n[ポイント] 「今予約すべき」を理由で示しています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 800
+  },
+  {
+    "id": "l2339",
+    "question": "Why hasn't the shipment cleared customs yet?",
+    "choices": [
+      "I've been out of the office all week.",
+      "Yes, our customers are very pleased.",
+      "The ship is larger than I expected."
+    ],
+    "answer": 0,
+    "explanation": "[質問] Why hasn't the shipment cleared customs yet?\n全訳: 積荷はなぜまだ通関していないのですか。\n\n[正解] (A) I've been out of the office all week.\n全訳: 今週はずっと社外にいたので。\n\n[ポイント] 理由を知らない事情を述べ、答えられないことを伝えます。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 900
+  },
+  {
+    "id": "l2340",
+    "question": "Could you cover my shift on Saturday?",
+    "choices": [
+      "What time does it start?",
+      "The cover of the report is blue.",
+      "I shifted the desk yesterday."
+    ],
+    "answer": 0,
+    "explanation": "[質問] Could you cover my shift on Saturday?\n全訳: 土曜のシフトを代わってもらえますか。\n\n[正解] (A) What time does it start?\n全訳: 何時からですか。\n\n[ポイント] 引き受けるか決める前に条件を確認しています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 850
+  },
+  {
+    "id": "l2341",
+    "question": "The new scheduling software is pretty confusing, isn't it?",
+    "choices": [
+      "No, I haven't scheduled the movers.",
+      "She's wearing a pretty scarf.",
+      "There's a training session at two."
+    ],
+    "answer": 2,
+    "explanation": "[質問] The new scheduling software is pretty confusing, isn't it?\n全訳: 新しい予定管理ソフトは分かりにくいですね。\n\n[正解] (C) There's a training session at two.\n全訳: 2時に研修がありますよ。\n\n[ポイント] 同意の代わりに解決策を示しています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 800
+  },
+  {
+    "id": "l2342",
+    "question": "Has the maintenance crew fixed the air conditioner yet?",
+    "choices": [
+      "The air fare has gone up.",
+      "I fixed myself a sandwich.",
+      "You might want to keep your fan for now."
+    ],
+    "answer": 2,
+    "explanation": "[質問] Has the maintenance crew fixed the air conditioner yet?\n全訳: 保守の人はもうエアコンを直しましたか。\n\n[正解] (C) You might want to keep your fan for now.\n全訳: 扇風機はまだ片付けないほうがいいですよ。\n\n[ポイント] 扇風機が必要、つまりまだ直っていないという意味です。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 850
+  },
+  {
+    "id": "l2343",
+    "question": "Have you decided which vendor to go with?",
+    "choices": [
+      "We're still waiting on one more quote.",
+      "I'll go with you to the station.",
+      "The vending machine takes credit cards."
+    ],
+    "answer": 0,
+    "explanation": "[質問] Have you decided which vendor to go with?\n全訳: どの業者にするか決めましたか。\n\n[正解] (A) We're still waiting on one more quote.\n全訳: あと1社の見積もりを待っています。\n\n[ポイント] まだ決めていないことを理由で伝えます。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 900
+  },
+  {
+    "id": "l2344",
+    "question": "How did the interview with the candidate go?",
+    "choices": [
+      "About twenty minutes by bus.",
+      "We're inviting her back next week.",
+      "The view from the room is great."
+    ],
+    "answer": 1,
+    "explanation": "[質問] How did the interview with the candidate go?\n全訳: 候補者の面接はどうでしたか。\n\n[正解] (B) We're inviting her back next week.\n全訳: 来週もう一度来てもらいます。\n\n[ポイント] 次の選考に呼ぶことから、好評だと分かります。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 850
+  },
+  {
+    "id": "l2345",
+    "question": "Would you like the window seat or the aisle?",
+    "choices": [
+      "Whichever has more room for my laptop.",
+      "The window needs to be cleaned before noon.",
+      "I'll see you in aisle four."
+    ],
+    "answer": 0,
+    "explanation": "[質問] Would you like the window seat or the aisle?\n全訳: 窓側と通路側のどちらがいいですか。\n\n[正解] (A) Whichever has more room for my laptop.\n全訳: パソコンを広げられるほうをお願いします。\n\n[ポイント] 条件を伝えて、席の選択を相手に任せています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 800
+  },
+  {
+    "id": "l2346",
+    "question": "Aren't you supposed to be at the budget meeting?",
+    "choices": [
+      "No, I don't suppose it's expensive.",
+      "We met at a conference in Osaka.",
+      "It was pushed back to four."
+    ],
+    "answer": 2,
+    "explanation": "[質問] Aren't you supposed to be at the budget meeting?\n全訳: 予算会議に出ているはずでは。\n\n[正解] (C) It was pushed back to four.\n全訳: 4時に延期されました。\n\n[ポイント] 今ここにいる理由を述べています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 850
+  },
+  {
+    "id": "l2347",
+    "question": "Why don't we move the product launch to spring?",
+    "choices": [
+      "Marketing has already printed the materials.",
+      "Because the lunch at the hotel was excellent.",
+      "The spring in this pen is broken."
+    ],
+    "answer": 0,
+    "explanation": "[質問] Why don't we move the product launch to spring?\n全訳: 商品の発売を春に移しませんか。\n\n[正解] (A) Marketing has already printed the materials.\n全訳: 販促部がもう資料を刷ってしまいました。\n\n[ポイント] 提案に反対する理由を示しています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 900
+  },
+  {
+    "id": "l2348",
+    "question": "Do you know how to reset the security alarm?",
+    "choices": [
+      "I set my alarm for six.",
+      "The security guard at the front desk is very tall.",
+      "There are instructions taped inside the panel."
+    ],
+    "answer": 2,
+    "explanation": "[質問] Do you know how to reset the security alarm?\n全訳: 警報の解除のしかたを知っていますか。\n\n[正解] (C) There are instructions taped inside the panel.\n全訳: パネルの内側に手順が貼ってあります。\n\n[ポイント] 自分で説明する代わりに情報の場所を示します。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 800
+  },
+  {
+    "id": "l2349",
+    "question": "Is the conference room free this afternoon?",
+    "choices": [
+      "The online calendar is more up to date than I am.",
+      "No, the conference last year wasn't free of charge.",
+      "I'm free of any allergies."
+    ],
+    "answer": 0,
+    "explanation": "[質問] Is the conference room free this afternoon?\n全訳: 午後、会議室は空いていますか。\n\n[正解] (A) The online calendar is more up to date than I am.\n全訳: 私より予定表のほうが正確ですよ。\n\n[ポイント] 「予定表を見て」という間接的な応答です。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 850
+  },
+  {
+    "id": "l2350",
+    "question": "I can't get the projector to connect to my laptop.",
+    "choices": [
+      "The project report is due on Monday morning.",
+      "Room B's has been working fine all week.",
+      "Yes, I got it at a discount."
+    ],
+    "answer": 1,
+    "explanation": "[質問] I can't get the projector to connect to my laptop.\n全訳: プロジェクターがパソコンにつながりません。\n\n[正解] (B) Room B's has been working fine all week.\n全訳: B室の機器は今週ずっと正常ですよ。\n\n[ポイント] 部屋を移るという解決策を暗に示しています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 900
+  },
+  {
+    "id": "l2351",
+    "question": "How much will it cost to repair the copier?",
+    "choices": [
+      "It's still under warranty.",
+      "I made thirty copies.",
+      "A pair of technicians."
+    ],
+    "answer": 0,
+    "explanation": "[質問] How much will it cost to repair the copier?\n全訳: コピー機の修理はいくらかかりますか。\n\n[正解] (A) It's still under warranty.\n全訳: まだ保証期間内です。\n\n[ポイント] 費用はかからない、という意味です。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 800
+  },
+  {
+    "id": "l2352",
+    "question": "When are you leaving for the trade show?",
+    "choices": [
+      "I left it on your desk.",
+      "The show was very entertaining.",
+      "My flight got canceled, actually."
+    ],
+    "answer": 2,
+    "explanation": "[質問] When are you leaving for the trade show?\n全訳: 展示会にはいつ出発しますか。\n\n[正解] (C) My flight got canceled, actually.\n全訳: 実は飛行機が欠航になりました。\n\n[ポイント] 予定が崩れたことを伝えています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 850
+  },
+  {
+    "id": "l2353",
+    "question": "Who approved this advertisement?",
+    "choices": [
+      "The proof is in the second drawer.",
+      "Is something wrong with it?",
+      "It was advertised online."
+    ],
+    "answer": 1,
+    "explanation": "[質問] Who approved this advertisement?\n全訳: この広告は誰が承認したのですか。\n\n[正解] (B) Is something wrong with it?\n全訳: 何か問題がありましたか。\n\n[ポイント] 質問の意図を察して聞き返しています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 900
+  },
+  {
+    "id": "l2354",
+    "question": "Can I get this jacket in a smaller size?",
+    "choices": [
+      "The package is fairly small.",
+      "What you see on the rack is all we have.",
+      "I'll size up the situation."
+    ],
+    "answer": 1,
+    "explanation": "[質問] Can I get this jacket in a smaller size?\n全訳: この上着の小さいサイズはありますか。\n\n[正解] (B) What you see on the rack is all we have.\n全訳: ラックに出ているものがすべてです。\n\n[ポイント] 出ていないサイズは無い、という意味です。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 800
+  },
+  {
+    "id": "l2355",
+    "question": "Which of these two designs do you prefer?",
+    "choices": [
+      "Has the client seen either one?",
+      "I referred him to the designer.",
+      "Two of them resigned."
+    ],
+    "answer": 0,
+    "explanation": "[質問] Which of these two designs do you prefer?\n全訳: 2つのデザインのどちらがいいですか。\n\n[正解] (A) Has the client seen either one?\n全訳: 顧客はどちらかを見ましたか。\n\n[ポイント] 選ぶ前に必要な情報を確認しています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 850
+  },
+  {
+    "id": "l2356",
+    "question": "You've submitted your travel receipts, haven't you?",
+    "choices": [
+      "I received a warm welcome.",
+      "The travel agency is downtown.",
+      "Is today the thirtieth already?"
+    ],
+    "answer": 2,
+    "explanation": "[質問] You've submitted your travel receipts, haven't you?\n全訳: 出張の領収書は出しましたよね。\n\n[正解] (C) Is today the thirtieth already?\n全訳: 今日はもう30日ですか。\n\n[ポイント] 締め切り日を忘れていて、まだ出していないことを示します。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 900
+  },
+  {
+    "id": "l2357",
+    "question": "What did the inspector say about the kitchen?",
+    "choices": [
+      "The kitchen is next to the lobby.",
+      "We passed with one minor note.",
+      "I expect her around ten."
+    ],
+    "answer": 1,
+    "explanation": "[質問] What did the inspector say about the kitchen?\n全訳: 検査官は厨房について何と言いましたか。\n\n[正解] (B) We passed with one minor note.\n全訳: 軽い指摘1件で合格しました。\n\n[ポイント] 検査結果そのものを答えています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 800
+  },
+  {
+    "id": "l2358",
+    "question": "Shouldn't we order more name tags for the seminar?",
+    "choices": [
+      "The order of the afternoon speakers has been changed.",
+      "Registration closed at forty, and we have fifty.",
+      "I didn't catch his name."
+    ],
+    "answer": 1,
+    "explanation": "[質問] Shouldn't we order more name tags for the seminar?\n全訳: セミナーの名札を追加注文すべきでは。\n\n[正解] (B) Registration closed at forty, and we have fifty.\n全訳: 申し込みは40人で締め切り、名札は50枚あります。\n\n[ポイント] 数を示して「不要」と伝えています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 850
+  },
+  {
+    "id": "l2359",
+    "question": "How are we going to meet the Friday deadline?",
+    "choices": [
+      "We're meeting in the lobby right after lunch.",
+      "The line was dead all morning.",
+      "Two people from accounting offered to help."
+    ],
+    "answer": 2,
+    "explanation": "[質問] How are we going to meet the Friday deadline?\n全訳: 金曜の締め切りにどう間に合わせますか。\n\n[正解] (C) Two people from accounting offered to help.\n全訳: 経理の2人が手伝いを申し出てくれました。\n\n[ポイント] 人手を確保したことが方法の答えです。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 900
+  },
+  {
+    "id": "l2360",
+    "question": "Why is the parking lot so empty today?",
+    "choices": [
+      "I parked behind the bank.",
+      "Isn't it a company holiday at head office?",
+      "The bottle is completely empty."
+    ],
+    "answer": 1,
+    "explanation": "[質問] Why is the parking lot so empty today?\n全訳: 今日は駐車場がなぜこんなに空いているのですか。\n\n[正解] (B) Isn't it a company holiday at head office?\n全訳: 本社は会社の休日ではなかったですか。\n\n[ポイント] 推測を疑問の形で述べています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 800
+  },
+  {
+    "id": "l2361",
+    "question": "Would you mind looking over my proposal?",
+    "choices": [
+      "The view overlooks the river.",
+      "I'm tied up until three.",
+      "He proposed a different date."
+    ],
+    "answer": 1,
+    "explanation": "[質問] Would you mind looking over my proposal?\n全訳: 企画書に目を通してもらえますか。\n\n[正解] (B) I'm tied up until three.\n全訳: 3時まで手が離せません。\n\n[ポイント] 今は無理だが後なら可能、と伝えます。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 850
+  },
+  {
+    "id": "l2362",
+    "question": "Did Ms. Rivera accept the transfer to the Denver office?",
+    "choices": [
+      "The bank transfer usually takes two business days.",
+      "Except for the Denver team.",
+      "Her nameplate is still on the door, for now."
+    ],
+    "answer": 2,
+    "explanation": "[質問] Did Ms. Rivera accept the transfer to the Denver office?\n全訳: リベラさんはデンバーへの異動を受けましたか。\n\n[正解] (C) Her nameplate is still on the door, for now.\n全訳: 今のところ、ドアの名札はそのままです。\n\n[ポイント] \"for now\" で、いずれ異動するらしいことをほのめかしています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 900
+  },
+  {
+    "id": "l2363",
+    "question": "Where should I put these sample products?",
+    "choices": [
+      "I'd like a simple design.",
+      "Ask whoever's setting up the display.",
+      "They were produced in Vietnam."
+    ],
+    "answer": 1,
+    "explanation": "[質問] Where should I put these sample products?\n全訳: この商品見本はどこに置きますか。\n\n[正解] (B) Ask whoever's setting up the display.\n全訳: 展示の準備をしている人に聞いてください。\n\n[ポイント] 担当者を示す応答です。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 800
+  },
+  {
+    "id": "l2364",
+    "question": "Do you want me to print the handouts in color?",
+    "choices": [
+      "The charts won't make sense otherwise.",
+      "Please hand it to the woman in red.",
+      "The printer's model name is on the back label."
+    ],
+    "answer": 0,
+    "explanation": "[質問] Do you want me to print the handouts in color?\n全訳: 配布資料はカラーで印刷しますか。\n\n[正解] (A) The charts won't make sense otherwise.\n全訳: そうしないとグラフが分かりません。\n\n[ポイント] \"otherwise\" は「カラーでなければ」の意味です。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 850
+  },
+  {
+    "id": "l2365",
+    "question": "I thought the audit was scheduled for next month.",
+    "choices": [
+      "The auditorium seats two hundred.",
+      "No, I haven't thought of a title.",
+      "So did the rest of us."
+    ],
+    "answer": 2,
+    "explanation": "[質問] I thought the audit was scheduled for next month.\n全訳: 監査は来月の予定だと思っていました。\n\n[正解] (C) So did the rest of us.\n全訳: みんなそう思っていました。\n\n[ポイント] \"So did ...\" は「〜もそう思っていた」という同意です。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "level": 900
   }
 ]
