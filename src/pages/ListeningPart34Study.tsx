@@ -1,3 +1,4 @@
+import { SetQuestions } from "../components/quick/SetQuestions";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import listeningPart34Sets from "../data/listeningPart34.json";
@@ -11,19 +12,15 @@ import {
 } from "../lib/studyQueue";
 import { isTTSSupported, speakScript } from "../lib/tts";
 import { useAudioPlayer } from "../lib/useAudioPlayer";
-import { EmptyState, DoneState, BookmarkIcon } from "./WordStudy";
+import { EmptyState, DoneState } from "./WordStudy";
 import { QuestionDetail, PassageDetail } from "../components/StudyDetail";
 import { AudioControls } from "../components/AudioControls";
-import { Announce } from "../components/Announce";
-import { answerLabel, verdictMessage } from "../lib/announce";
 import { FocusLabel } from "../components/FocusLabel";
-import { MissReasonPicker } from "../components/MissReasonPicker";
 import { BridgePanel } from "../components/BridgePanel";
 import { SetGraphic } from "../components/SetGraphic";
 import { ShadowingPanel } from "../components/ShadowingPanel";
 
 const sets = listeningPart34Sets as ListeningPart34Set[];
-const CHOICE_LABELS = ["A", "B", "C", "D"] as const;
 
 export default function ListeningPart34Study({
   data,
@@ -44,22 +41,14 @@ export default function ListeningPart34Study({
   }, [mode]);
 
   const [setIndex, setSetIndex] = useState(0);
-  const [questionIndex, setQuestionIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [answers, setAnswers] = useState<Record<string, number>>({});
   const [sessionCorrect, setSessionCorrect] = useState(0);
   const [sessionTotal, setSessionTotal] = useState(0);
   const player = useAudioPlayer();
-  const { reset, stop: handleStop } = player;
+  const { reset } = player;
 
   const currentSet = queue[setIndex];
   const isDone = setIndex >= queue.length;
-  const currentQuestion = currentSet?.questions[questionIndex];
-  const isLastQuestionOfSet =
-    !!currentSet && questionIndex === currentSet.questions.length - 1;
-  const isBookmarked = currentQuestion
-    ? data.bookmarks.includes(currentQuestion.id)
-    : false;
-
   // セットが切り替わったら再生状態をリセットし、直前の音声を止める（離脱時の停止は useAudioPlayer が行う）
   useEffect(() => {
     reset();
@@ -76,31 +65,20 @@ export default function ListeningPart34Study({
     );
   }
 
-  function handleSelect(choiceIndex: number) {
-    if (selected !== null || !currentQuestion) return;
-    handleStop();
-    setSelected(choiceIndex);
-    const correct = choiceIndex === currentQuestion.answer;
-    const record = updateProgress(
-      currentQuestion.id,
-      "listeningPart34",
-      currentQuestion.level,
-      correct,
-      data.progress[currentQuestion.id]
-    );
-    onAnswer(record);
+  function handleSelect(qi: number, choiceIndex: number) {
+    const question = currentSet.questions[qi];
+    if (answers[question.id] !== undefined) return;
+    setAnswers((prev) => ({ ...prev, [question.id]: choiceIndex }));
+    const correct = choiceIndex === question.answer;
+    onAnswer(updateProgress(question.id, "listeningPart34", question.level, correct, data.progress[question.id]));
     setSessionTotal((t) => t + 1);
     if (correct) setSessionCorrect((c) => c + 1);
   }
 
   function handleNext() {
-    setSelected(null);
-    if (!isLastQuestionOfSet) {
-      setQuestionIndex((i) => i + 1);
-    } else {
-      setQuestionIndex(0);
-      setSetIndex((i) => i + 1);
-    }
+    setAnswers({});
+    setSetIndex((i) => i + 1);
+    window.scrollTo?.(0, 0);
   }
 
   if (queue.length === 0) {
@@ -127,8 +105,7 @@ export default function ListeningPart34Study({
           ← ホーム
         </Link>
         <FocusLabel changeKey={setIndex} className="text-xs text-(--color-muted)">
-          {modeLabel[mode]} ・ {setIndex + 1} / {queue.length} セット ・ Q
-          {questionIndex + 1}/{currentSet.questions.length}
+          {modeLabel[mode]} ・ {setIndex + 1} / {queue.length} セット
         </FocusLabel>
       </div>
 
@@ -168,115 +145,46 @@ export default function ListeningPart34Study({
 
       <SetGraphic graphic={currentSet.graphic} />
 
-      {currentQuestion && (
-        <div className="relative mt-5 rounded-sm border border-(--color-line) bg-(--color-paper-raised) p-5">
-          <button
-            onClick={() => onToggleBookmark(currentQuestion.id)}
-            aria-label={isBookmarked ? "ブックマークを外す" : "ブックマークする"}
-            className="absolute right-3 top-3 z-10 p-1.5"
-          >
-            <BookmarkIcon filled={isBookmarked} />
-          </button>
-
-          <p className="pr-8 text-base leading-relaxed text-(--color-ink)">
-            {currentQuestion.question}
-          </p>
-
-          <div className="mt-4 space-y-2.5">
-            {currentQuestion.choices.map((choice, i) => {
-              const isCorrectChoice = i === currentQuestion.answer;
-              const isSelected = i === selected;
-              let style =
-                "border-(--color-line) bg-(--color-paper-raised) text-(--color-ink)";
-              if (selected !== null) {
-                if (isCorrectChoice) {
-                  style =
-                    "border-(--color-correct) bg-(--color-correct-soft) text-(--color-correct)";
-                } else if (isSelected) {
-                  style =
-                    "border-(--color-incorrect) bg-(--color-incorrect-soft) text-(--color-incorrect)";
-                } else {
-                  style =
-                    "border-(--color-line) bg-(--color-paper-raised) text-(--color-muted)";
-                }
-              }
-              return (
-                <button
-                  key={i}
-                  onClick={() => handleSelect(i)}
-                  disabled={selected !== null}
-                  className={`flex w-full items-start gap-3 rounded-sm border px-4 py-3 text-left text-sm transition-colors ${style}`}
-                >
-                  <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full border border-current text-xs font-medium">
-                    {CHOICE_LABELS[i]}
-                  </span>
-                  <span className="leading-relaxed">{choice}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {selected !== null && (
-            <div role="region" aria-label="解説" className="mt-4 rounded-sm border border-(--color-line) bg-(--color-paper) p-4">
-              <Announce
-                message={verdictMessage(
-                  selected === currentQuestion.answer,
-                  answerLabel(currentQuestion.choices, currentQuestion.answer),
-                  currentQuestion.explanation
-                )}
-              />
-              {selected !== currentQuestion.answer && <MissReasonPicker itemId={currentQuestion.id} />}
-              {selected !== currentQuestion.answer && (
-                <BridgePanel kind="listeningPart34" itemId={currentQuestion.id} record={data.progress[currentQuestion.id]} />
+      <SetQuestions
+        key={currentSet.id}
+        questions={currentSet.questions}
+        answers={answers}
+        onSelect={handleSelect}
+        bookmarks={data.bookmarks}
+        onToggleBookmark={onToggleBookmark}
+        nextLabel="次のセットへ"
+        onNext={handleNext}
+        renderExtra={(qi) => {
+          const q = currentSet.questions[qi];
+          return (
+            <>
+              {answers[q.id] !== q.answer && (
+                <BridgePanel kind="listeningPart34" itemId={q.id} record={data.progress[q.id]} />
               )}
-              <ShadowingPanel
-                lines={currentSet.script.map((l, i) => ({ speaker: l.speaker, text: l.line, ja: currentSet.scriptJa?.[i] }))}
-              />
-              <p className="whitespace-pre-line text-sm leading-relaxed text-(--color-ink-soft)">
-                {currentQuestion.explanation}
-              </p>
-              <QuestionDetail
-                questionJa={currentQuestion.questionJa}
-                choices={currentQuestion.choices}
-                choicesJa={currentQuestion.choicesJa}
-                answer={currentQuestion.answer}
-                detail={currentQuestion.explanationDetail}
-              />
-              {isLastQuestionOfSet && (
-                <PassageDetail
-                  texts={[{ label: "スクリプトの和訳", ja: currentSet.scriptJa }]}
-                  vocab={currentSet.vocab}
-                />
-              )}
-
-              {isLastQuestionOfSet && ttsSupported && (
-                <div className="mt-4 border-t border-(--color-line) pt-3">
-                  <p className="text-xs font-medium tracking-wide text-(--color-muted)">
-                    音声スクリプト
+              <QuestionDetail questionJa={q.questionJa} choices={q.choices} choicesJa={q.choicesJa} answer={q.answer} detail={q.explanationDetail} />
+            </>
+          );
+        }}
+        after={<>
+          <ShadowingPanel
+            lines={currentSet.script.map((l, i) => ({ speaker: l.speaker, text: l.line, ja: currentSet.scriptJa?.[i] }))}
+          />
+          <PassageDetail texts={[{ label: "スクリプトの和訳", ja: currentSet.scriptJa }]} vocab={currentSet.vocab} />
+          {ttsSupported && (
+            <div className="rounded-sm border border-(--color-line) bg-(--color-paper-raised) p-4">
+              <p className="text-xs font-medium tracking-wide text-(--color-muted)">音声スクリプト</p>
+              <div className="mt-2 space-y-1.5 text-sm leading-relaxed text-(--color-ink-soft)">
+                {currentSet.script.map((l, i) => (
+                  <p key={i}>
+                    <span className="font-medium text-(--color-ink)">{l.speaker}: </span>
+                    {l.line}
                   </p>
-                  <div className="mt-2 space-y-1.5 text-sm leading-relaxed text-(--color-ink-soft)">
-                    {currentSet.script.map((l, i) => (
-                      <p key={i}>
-                        <span className="font-medium text-(--color-ink)">
-                          {l.speaker}:{" "}
-                        </span>
-                        {l.line}
-                      </p>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              <button
-                onClick={handleNext}
-                className="mt-4 w-full rounded-sm bg-(--color-ink) py-3 text-sm font-medium text-(--color-paper)"
-              >
-                {isLastQuestionOfSet ? "次のセットへ" : "次の設問へ"}
-              </button>
+                ))}
+              </div>
             </div>
           )}
-        </div>
-      )}
+        </>}
+      />
     </div>
   );
 }

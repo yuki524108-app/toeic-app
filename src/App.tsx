@@ -64,6 +64,7 @@ function App() {
                 path="/"
                 element={<Home data={data} onSetTargetGoal={setTargetGoal} />}
               />
+              <Route path="/parts" element={<Home parts data={data} onSetTargetGoal={setTargetGoal} />} />
               <Route
                 path="/words"
                 element={

@@ -1,11 +1,12 @@
 import { useState } from "react";
 import type { Part6Passage, ReadingPassage } from "../../types";
 import { BookmarkToggle, NextButton } from "./shared";
-import { CHOICE_LABELS, choiceStyle, firstUnansweredQuestion } from "./constants";
+import { choiceStyle } from "./constants";
 import type { QuickCardProps } from "./constants";
 import { Announce } from "../Announce";
 import { answerLabel, verdictMessage } from "../../lib/announce";
 import { MissReasonPicker } from "../MissReasonPicker";
+import { SetQuestions } from "./SetQuestions";
 
 /**
  * Part 6（長文穴埋め）：1文書の空欄(1)〜(4)を丸ごと出題する。空欄は好きな順に解答できる。
@@ -117,7 +118,7 @@ export function Part6Card({
 }
 
 /**
- * Part 7（読解）：1文書の設問を順に出題する（すきま時間モードでは1つの文書のみの問題を対象とする）。
+ * Part 7（読解）：1文書の設問をまとめて出題する（すきま時間モードでは1つの文書のみの問題を対象とする）。
  * 本文は設問に答える間も画面上部に表示し続ける。
  * 途中で中断した文書を再開するときは、解答済みの設問を飛ばして最初の未解答の設問から続ける
  * （すべて解答済みの場合は最後の設問を解答済みの状態で表示する）。
@@ -131,25 +132,12 @@ export function ReadingCard({
   onAnswer,
   onNext,
 }: QuickCardProps & { passage: ReadingPassage; restored: Record<string, number> }) {
-  const firstOpen = firstUnansweredQuestion(
-    passage.questions.map((x) => x.id),
-    restored
-  );
-  const [qIndex, setQIndex] = useState(
-    firstOpen === -1 ? passage.questions.length - 1 : firstOpen
-  );
-  const [selected, setSelected] = useState<number | null>(
-    firstOpen === -1
-      ? (restored[passage.questions[passage.questions.length - 1].id] ?? null)
-      : null
-  );
+  const [answers, setAnswers] = useState<Record<string, number>>(restored);
 
-  const question = passage.questions[qIndex];
-  const isLastQuestion = qIndex === passage.questions.length - 1;
-
-  function handleSelect(i: number) {
-    if (selected !== null) return;
-    setSelected(i);
+  function handleSelect(qi: number, i: number) {
+    const question = passage.questions[qi];
+    if (answers[question.id] !== undefined) return;
+    setAnswers((prev) => ({ ...prev, [question.id]: i }));
     onAnswer({
       id: question.id,
       level: question.level,
@@ -158,15 +146,6 @@ export function ReadingCard({
       answer: question.choices[question.answer],
       selected: i,
     });
-  }
-
-  function handleNextQuestion() {
-    if (isLastQuestion) {
-      onNext();
-    } else {
-      setSelected(null);
-      setQIndex((n) => n + 1);
-    }
   }
 
   return (
@@ -178,55 +157,16 @@ export function ReadingCard({
         </div>
       </div>
 
-      <div className="relative mt-5 rounded-sm border border-(--color-line) bg-(--color-paper-raised) p-5">
-        <BookmarkToggle
-          id={question.id}
-          bookmarks={bookmarks}
-          onToggleBookmark={onToggleBookmark}
-        />
-        <p className="text-xs text-(--color-muted)">
-          設問 {qIndex + 1} / {passage.questions.length}
-        </p>
-        <p className="mt-1 pr-8 text-base leading-relaxed text-(--color-ink)">
-          {question.question}
-        </p>
-        <div className="mt-4 space-y-2.5">
-          {question.choices.map((choice, i) => (
-            <button
-              key={i}
-              onClick={() => handleSelect(i)}
-              disabled={selected !== null}
-              aria-label={`${CHOICE_LABELS[i]}. ${choice}`}
-              className={`w-full rounded-sm border px-4 py-3 text-left text-sm transition-colors ${choiceStyle(
-                selected,
-                i,
-                question.answer
-              )}`}
-            >
-              {choice}
-            </button>
-          ))}
-        </div>
-
-        {selected !== null && (
-          <div role="region" aria-label="解説" className="mt-4 rounded-sm border border-(--color-line) bg-(--color-paper) p-4">
-            <Announce
-              message={verdictMessage(
-                selected === question.answer,
-                answerLabel(question.choices, question.answer),
-                question.explanation
-              )}
-            />
-            {selected !== question.answer && <MissReasonPicker itemId={question.id} />}
-            <p className="whitespace-pre-line text-sm leading-relaxed text-(--color-ink-soft)">
-              {question.explanation}
-            </p>
-            <NextButton onClick={handleNextQuestion}>
-              {isLastQuestion ? (isLast ? "結果を見る" : "次へ") : "次の設問へ"}
-            </NextButton>
-          </div>
-        )}
-      </div>
+      <SetQuestions
+        questions={passage.questions}
+        answers={answers}
+        onSelect={handleSelect}
+        bookmarks={bookmarks}
+        onToggleBookmark={onToggleBookmark}
+        nextLabel={isLast ? "結果を見る" : "次へ"}
+        onNext={onNext}
+        ariaLabels
+      />
     </>
   );
 }

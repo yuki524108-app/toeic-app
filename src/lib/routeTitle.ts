@@ -1,5 +1,6 @@
 /** 画面（パス）ごとのタブの題名 */
 const TITLES: [string, string][] = [
+  ["/parts", "パート別学習"],
   ["/words", "単語学習"],
   ["/grammar", "文法問題"],
   ["/reading", "リーディング"],

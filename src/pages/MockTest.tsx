@@ -3,11 +3,13 @@ import { Link, useNavigate } from "react-router-dom";
 import type { AppData, MockTestResult, ProgressRecord } from "../types";
 import {
   buildMockTest,
+  MOCK_SIZES,
   findRepeatShortages,
   flattenListening,
   flattenReading,
   formatTime,
   LISTENING_TIME_SEC,
+  type MockSize,
   MOCK_TEST_COUNTS,
   READING_TIME_SEC,
   scoreSection,
@@ -29,9 +31,8 @@ import {
   ListeningPart34View,
 } from "../components/mock/ListeningViews";
 import { GrammarView, Part6View, ReadingView } from "../components/mock/ReadingViews";
-import { readingStepIds, readingStepLabel } from "../components/mock/readingStep";
+import { readingStepIds, readingStepLabel, groupRange } from "../components/mock/readingStep";
 
-const READING_TOTAL_LABEL = 200; // 通し番号の最後（表示用）
 
 
 type Phase = "intro" | "listening" | "transition" | "reading" | "result";
@@ -48,6 +49,7 @@ export default function MockTest({
   const navigate = useNavigate();
 
   const [phase, setPhase] = useState<Phase>("intro");
+  const [size, setSize] = useState<MockSize>("full");
   const [test, setTest] = useState<MockTestData | null>(null);
   const [listeningIndex, setListeningIndex] = useState(0);
   const [readingIndex, setReadingIndex] = useState(0);
@@ -109,15 +111,16 @@ export default function MockTest({
     return () => window.removeEventListener("beforeunload", handler);
   }, [phase]);
 
-  function handleStart() {
-    const t = buildMockTest(data.mockTestHistory);
+  function handleStart(next: MockSize = "full") {
+    setSize(next);
+    const t = buildMockTest(data.mockTestHistory, Math.random, next);
     setTest(t);
     setListeningIndex(0);
     setReadingIndex(0);
     setAnswers({});
     setFlagged({});
-    setRemainingListening(LISTENING_TIME_SEC);
-    setRemainingReading(READING_TIME_SEC);
+    setRemainingListening(MOCK_SIZES[next].listeningSec);
+    setRemainingReading(MOCK_SIZES[next].readingSec);
     setResult(null);
     setPhase("listening");
   }
@@ -140,8 +143,9 @@ export default function MockTest({
   function handleListeningNext() {
     stopSpeaking();
     if (!test) return;
-    if (listeningIndex + 1 < test.listeningSteps.length) {
-      setListeningIndex((i) => i + 1);
+    const [, end] = groupRange(test.listeningSteps, listeningIndex);
+    if (end + 1 < test.listeningSteps.length) {
+      setListeningIndex(end + 1);
     } else {
       setPhase("transition");
     }
@@ -160,16 +164,20 @@ export default function MockTest({
   }
 
   function goPrevReading() {
-    setReadingIndex((i) => Math.max(0, i - 1));
+    if (!test) return;
+    setReadingIndex((i) => (i > 0 ? groupRange(test.readingSteps, i - 1)[0] : 0));
   }
 
   function goNextReading() {
     if (!test) return;
-    setReadingIndex((i) => Math.min(test.readingSteps.length - 1, i + 1));
+    setReadingIndex((i) => {
+      const end = groupRange(test.readingSteps, i)[1];
+      return end + 1 < test.readingSteps.length ? end + 1 : i;
+    });
   }
 
   function jumpToReading(i: number) {
-    setReadingIndex(i);
+    if (test) setReadingIndex(groupRange(test.readingSteps, i)[0]);
     setShowReviewPanel(false);
   }
 
@@ -233,6 +241,7 @@ export default function MockTest({
           listening: listeningResult,
           reading: readingResult,
           totalScore,
+          ...(size === "full" ? {} : { size }),
           answerRecords,
           choiceOrder: CHOICE_ORDER_VERSION,
         });
@@ -272,14 +281,13 @@ export default function MockTest({
         />
       );
     }
-    const question = step.set.questions[step.questionIndex];
     return (
       <ListeningPart34View
-        key={`part34-${step.set.id}-${step.questionIndex}`}
+        key={`part34-${step.set.id}`}
         set={step.set}
-        question={question}
-        selectedAnswer={answers[question.id]}
-        onSelect={(choice) => handleListeningSelect(question.id, choice)}
+        questions={step.set.questions}
+        answers={answers}
+        onSelect={handleListeningSelect}
       />
     );
   }
@@ -305,14 +313,13 @@ export default function MockTest({
         />
       );
     }
-    const question = step.passage.questions[step.questionIndex];
     return (
       <ReadingView
-        key={`reading-${question.id}`}
+        key={`reading-${step.passage.id}`}
         passage={step.passage}
-        question={question}
-        selectedAnswer={answers[question.id]}
-        onSelect={(choice) => handleReadingSelect(question.id, choice)}
+        questions={step.passage.questions}
+        answers={answers}
+        onSelect={handleReadingSelect}
       />
     );
   }
@@ -360,11 +367,26 @@ export default function MockTest({
         </div>
 
         <button
-          onClick={handleStart}
+          onClick={() => handleStart()}
           className="mt-6 rounded-sm bg-(--color-ink) py-3.5 text-sm font-medium text-(--color-paper)"
         >
           模試を開始する（約2時間）
         </button>
+
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          {(["half", "check"] as const).map((k) => (
+            <button
+              key={k}
+              onClick={() => handleStart(k)}
+              className="rounded-sm border border-(--color-line) bg-(--color-paper-raised) py-3 text-sm text-(--color-ink)"
+            >
+              {MOCK_SIZES[k].label}
+              <span className="block text-xs text-(--color-muted)">
+                約{(MOCK_SIZES[k].listeningSec + MOCK_SIZES[k].readingSec) / 60}分
+              </span>
+            </button>
+          ))}
+        </div>
 
         {data.mockTestHistory.length > 0 && (
           <div className="mt-8">
@@ -390,6 +412,7 @@ export default function MockTest({
                     <div className="flex items-center gap-2">
                       <p className="font-(family-name:--font-display) text-xl font-medium text-(--color-ink)">
                         {r.totalScore}
+                        {r.size && <span className="mr-1 text-xs">（{MOCK_SIZES[r.size].label}）</span>}
                         <span className="ml-1 text-xs font-normal text-(--color-muted)">
                           /990
                         </span>
@@ -409,6 +432,7 @@ export default function MockTest({
 
   // ---------- リスニングセクション ----------
   const listeningStep = test.listeningSteps[listeningIndex];
+    const listeningEnd = groupRange(test.listeningSteps, listeningIndex)[1];
   if (phase === "listening" && listeningStep) {
     return (
       <div className="mx-auto flex max-w-md flex-col px-5 pb-28 pt-8">
@@ -427,7 +451,8 @@ export default function MockTest({
           </span>
         </div>
         <p className="mt-3 text-xs text-(--color-muted)">
-          リスニングセクション ・ 設問 {listeningStep.qNumber} / {test.listeningTotal}
+          リスニングセクション ・ 設問 {listeningStep.qNumber}
+            {listeningEnd > listeningIndex && `-${test.listeningSteps[listeningEnd].qNumber}`} / {test.listeningTotal}
         </p>
 
         {!isTTSSupported() && (
@@ -443,7 +468,7 @@ export default function MockTest({
           onClick={handleListeningNext}
           className="mt-5 w-full rounded-sm bg-(--color-ink) py-3 text-sm font-medium text-(--color-paper)"
         >
-          {listeningIndex + 1 < test.listeningSteps.length
+          {listeningEnd + 1 < test.listeningSteps.length
             ? "次の設問へ"
             : "リスニングセクションを終了する"}
         </button>
@@ -460,7 +485,7 @@ export default function MockTest({
           次はリーディングセクションです
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-(--color-ink-soft)">
-          制限時間は75分です。開始すると同時にタイマーが動き出します。準備ができたら開始してください。
+          制限時間は{MOCK_SIZES[size].readingSec / 60}分です。開始すると同時にタイマーが動き出します。準備ができたら開始してください。
         </p>
         <button
           onClick={handleStartReading}
@@ -476,7 +501,11 @@ export default function MockTest({
   const readingStep = test.readingSteps[readingIndex];
   if (phase === "reading" && readingStep) {
     const isFlagged = !!flagged[readingIndex];
-    const qLabel = readingStepLabel(readingStep);
+    const readingEnd = groupRange(test.readingSteps, readingIndex)[1];
+    const qLabel =
+      readingEnd > readingIndex
+        ? `${readingStepLabel(readingStep)}-${readingStepLabel(test.readingSteps[readingEnd])}`
+        : readingStepLabel(readingStep);
 
     return (
       <div className="mx-auto flex max-w-md flex-col px-5 pb-28 pt-8">
@@ -496,7 +525,7 @@ export default function MockTest({
         </div>
         <div className="mt-3 flex items-center justify-between">
           <p className="text-xs text-(--color-muted)">
-            リーディングセクション ・ 設問 {qLabel} / {READING_TOTAL_LABEL}
+            リーディングセクション ・ 設問 {qLabel} / {(test?.listeningTotal ?? 0) + (test?.readingTotal ?? 0)}
           </p>
           <button
             onClick={toggleFlag}
@@ -519,7 +548,7 @@ export default function MockTest({
           >
             前へ
           </button>
-          {readingIndex + 1 < test.readingSteps.length ? (
+          {readingEnd + 1 < test.readingSteps.length ? (
             <button
               onClick={goNextReading}
               className="rounded-sm bg-(--color-ink) py-3 text-sm font-medium text-(--color-paper)"
@@ -616,7 +645,7 @@ export default function MockTest({
             </Link>
           )}
           <button
-            onClick={handleStart}
+            onClick={() => handleStart()}
             className="rounded-sm bg-(--color-ink) py-3 text-sm font-medium text-(--color-paper)"
           >
             もう一度挑戦する

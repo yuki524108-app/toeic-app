@@ -43,6 +43,30 @@ export const MOCK_TEST_COUNTS = {
 export const LISTENING_TIME_SEC = 45 * 60; // 45分
 export const READING_TIME_SEC = 75 * 60; // 75分
 
+export type MockSize = "full" | "half" | "check";
+
+/** full は本番と同じ構成。half は約半分（1時間）、check は約15分の確認テスト */
+export const MOCK_SIZES: Record<MockSize, {
+  label: string;
+  counts: Record<keyof typeof MOCK_TEST_COUNTS, number>;
+  listeningSec: number;
+  readingSec: number;
+}> = {
+  full: { label: "模試", counts: MOCK_TEST_COUNTS, listeningSec: LISTENING_TIME_SEC, readingSec: READING_TIME_SEC },
+  half: {
+    label: "ハーフ模試",
+    counts: { part1: 3, part2: 14, part3Sets: 6, part4Sets: 5, grammar: 15, part6Passages: 2, readingSingle: 4, readingDouble: 1, readingTriple: 2 },
+    listeningSec: 23 * 60,
+    readingSec: 37 * 60,
+  },
+  check: {
+    label: "確認テスト",
+    counts: { part1: 2, part2: 6, part3Sets: 1, part4Sets: 1, grammar: 8, part6Passages: 1, readingSingle: 1, readingDouble: 0, readingTriple: 0 },
+    listeningSec: 6 * 60,
+    readingSec: 9 * 60,
+  },
+};
+
 type Rng = () => number;
 
 function shuffle<T>(arr: T[], rng: Rng = Math.random): T[] {
@@ -204,14 +228,16 @@ export type MockTest = {
  */
 export function buildMockTest(
   history: MockTestResult[] = [],
-  rng: Rng = Math.random
+  rng: Rng = Math.random,
+  size: MockSize = "full"
 ): MockTest {
+  const counts = MOCK_SIZES[size].counts;
   const seen = buildSeenIndex(history);
 
-  const part1Items = pickPreferUnseen(part1Pool, MOCK_TEST_COUNTS.part1, idsOfSingle, seen, rng);
-  const part2Items = pickPreferUnseen(part2Pool, MOCK_TEST_COUNTS.part2, idsOfSingle, seen, rng);
-  const part3Sets = pickPreferUnseen(part3Pool, MOCK_TEST_COUNTS.part3Sets, idsOfSet, seen, rng);
-  const part4Sets = pickPreferUnseen(part4Pool, MOCK_TEST_COUNTS.part4Sets, idsOfSet, seen, rng);
+  const part1Items = pickPreferUnseen(part1Pool, counts.part1, idsOfSingle, seen, rng);
+  const part2Items = pickPreferUnseen(part2Pool, counts.part2, idsOfSingle, seen, rng);
+  const part3Sets = pickPreferUnseen(part3Pool, counts.part3Sets, idsOfSet, seen, rng);
+  const part4Sets = pickPreferUnseen(part4Pool, counts.part4Sets, idsOfSet, seen, rng);
 
   let q = 1;
   const listeningSteps: ListeningStep[] = [];
@@ -228,14 +254,14 @@ export function buildMockTest(
   }
   const listeningTotal = q - 1;
 
-  const grammarItems = pickPreferUnseen(grammarPool, MOCK_TEST_COUNTS.grammar, idsOfSingle, seen, rng);
-  const part6Passages = pickPreferUnseen(part6Pool, MOCK_TEST_COUNTS.part6Passages, idsOfPart6, seen, rng);
-  const singlePassages = pickPreferUnseen(readingSinglePool, MOCK_TEST_COUNTS.readingSingle, idsOfReading, seen, rng);
-  const doublePassages = pickPreferUnseen(readingDoublePool, MOCK_TEST_COUNTS.readingDouble, idsOfReading, seen, rng);
-  const triplePassages = pickPreferUnseen(readingTriplePool, MOCK_TEST_COUNTS.readingTriple, idsOfReading, seen, rng);
+  const grammarItems = pickPreferUnseen(grammarPool, counts.grammar, idsOfSingle, seen, rng);
+  const part6Passages = pickPreferUnseen(part6Pool, counts.part6Passages, idsOfPart6, seen, rng);
+  const singlePassages = pickPreferUnseen(readingSinglePool, counts.readingSingle, idsOfReading, seen, rng);
+  const doublePassages = pickPreferUnseen(readingDoublePool, counts.readingDouble, idsOfReading, seen, rng);
+  const triplePassages = pickPreferUnseen(readingTriplePool, counts.readingTriple, idsOfReading, seen, rng);
 
   // 公式TOEICと同じく、リーディングはリスニング（1〜100）に続けて101から採番する
-  let r = 101;
+  let r = listeningTotal + 1;
   const readingSteps: ReadingStep[] = [];
   for (const item of grammarItems) {
     readingSteps.push({ kind: "grammar", qNumber: r++, item });
@@ -249,7 +275,7 @@ export function buildMockTest(
       readingSteps.push({ kind: "reading", qNumber: r++, passage, questionIndex });
     });
   }
-  const readingTotal = r - 101;
+  const readingTotal = r - listeningTotal - 1;
 
   return { listeningSteps, readingSteps, listeningTotal, readingTotal };
 }

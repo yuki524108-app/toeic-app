@@ -19,7 +19,7 @@ describe("図表問題", () => {
   });
   it("模試の画面に表が出る。図表がなければ何も出さない", () => {
     const set = withGraphic[0];
-    render(<ListeningPart34View set={set} question={set.questions[0]} selectedAnswer={undefined} onSelect={() => {}} />);
+    render(<ListeningPart34View set={set} questions={set.questions} answers={{}} onSelect={() => {}} />);
     expect(screen.getByRole("table", { name: set.graphic!.title })).toBeTruthy();
     cleanup();
     const { container } = render(<SetGraphic graphic={undefined} />);

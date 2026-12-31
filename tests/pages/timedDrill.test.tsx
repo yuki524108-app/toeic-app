@@ -167,7 +167,7 @@ describe("時間感覚トレーニング: 時間切れ", () => {
 
 describe("導線と進捗画面", () => {
   it("ホームに時間感覚トレーニングへのリンクがある", () => {
-    render(<MemoryRouter><Home data={EMPTY} onSetTargetGoal={() => {}} /></MemoryRouter>);
+    render(<MemoryRouter><Home parts data={EMPTY} onSetTargetGoal={() => {}} /></MemoryRouter>);
     expect(screen.getByRole("link", { name: /時間感覚トレーニング/ }).getAttribute("href")).toBe("/timed-drill");
   });
   const prog = (d: AppData) => render(<MemoryRouter><ProgressPage data={d} onImportData={() => {}} /></MemoryRouter>);

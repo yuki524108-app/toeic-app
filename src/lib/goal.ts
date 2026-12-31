@@ -30,7 +30,7 @@ export function getCurrentScore(data: AppData): CurrentScore {
   if (estimate.total.status === "ok") {
     return { status: "ok", score: estimate.total.score, source: "estimate" };
   }
-  const latestMock = data.mockTestHistory[data.mockTestHistory.length - 1];
+  const latestMock = data.mockTestHistory.filter((r) => r.size !== "check").at(-1);
   if (latestMock) {
     return { status: "ok", score: latestMock.totalScore, source: "mock" };
   }
@@ -97,8 +97,10 @@ export function projectFromMocks(
   daysLeft: number,
   target: number
 ): MockProjection | null {
-  if (daysLeft <= 0 || history.length < 2) return null;
-  const sorted = [...history].sort((a, b) =>
+  // 問題数の少ない確認テストは、点のぶれが大きいので伸びの計算に使わない
+  const full = history.filter((r) => r.size !== "check");
+  if (daysLeft <= 0 || full.length < 2) return null;
+  const sorted = [...full].sort((a, b) =>
     a.completedAt.localeCompare(b.completedAt)
   );
   const recent = sorted.slice(-PROJECTION_WINDOW);

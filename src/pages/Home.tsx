@@ -37,9 +37,12 @@ const { words, grammar, listeningPart1, listeningPart2, listeningPart34, part6, 
 export default function Home({
   data,
   onSetTargetGoal,
+  parts = false,
 }: {
   data: AppData;
   onSetTargetGoal: (score: number | null, date: string | null) => void;
+  /** true なら「パート別学習」の画面。false はホーム（おすすめと模試だけ） */
+  parts?: boolean;
 }) {
   // 最終学習日が昨日より前なら連続は途切れているので0日として扱う（保存値は次に学習するまで更新されない）
   const streak = displayStreak(data.streak, data.lastStudyDate);
@@ -93,6 +96,8 @@ export default function Home({
 
   return (
     <div className="mx-auto max-w-md px-5 pb-28 pt-8">
+      {!parts ? (
+        <>
       <p className="text-sm text-(--color-muted)">{today}</p>
       <h1 className="mt-1 font-(family-name:--font-display) text-[28px] font-medium leading-tight text-(--color-ink)">
         今日の学習を始めましょう
@@ -196,6 +201,24 @@ export default function Home({
         <span className="text-(--color-gold)">→</span>
       </Link>
 
+      <Link to="/parts" className="mt-6 block text-center text-sm text-(--color-muted) underline">
+        パート別に学習する
+      </Link>
+      <p className="mt-8 text-center text-xs leading-relaxed text-(--color-muted)">
+        予想スコアはあなたの正答率をもとにした簡易的な目安です。
+        <br />
+        公式のTOEICスコアを保証するものではありません。
+        {estimate.reading.status === "ok" && estimate.reading.provisional && (
+          <>
+            <br />
+            リーディングは、単語の自己判定を含む暫定値です。文法・読解・Part 6を20問解くと、採点された問題だけの値に切り替わります。
+          </>
+        )}
+      </p>
+        </>
+      ) : (
+        <>
+      <h1 className="text-2xl text-(--color-ink)">パート別学習</h1>
       {/* すきま時間モード：単語・文法・リスニングを混ぜた3〜10問のミニセッション */}
       <Link
         to="/quick-study"
@@ -442,17 +465,8 @@ export default function Home({
         <span className="text-(--color-gold)">→</span>
       </Link>
 
-      <p className="mt-8 text-center text-xs leading-relaxed text-(--color-muted)">
-        予想スコアはあなたの正答率をもとにした簡易的な目安です。
-        <br />
-        公式のTOEICスコアを保証するものではありません。
-        {estimate.reading.status === "ok" && estimate.reading.provisional && (
-          <>
-            <br />
-            リーディングは、単語の自己判定を含む暫定値です。文法・読解・Part 6を20問解くと、採点された問題だけの値に切り替わります。
-          </>
-        )}
-      </p>
+        </>
+      )}
     </div>
   );
 }

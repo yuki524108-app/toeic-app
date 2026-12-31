@@ -106,14 +106,14 @@ export function Part6View({
 
 export function ReadingView({
   passage,
-  question,
-  selectedAnswer,
+  questions,
+  answers,
   onSelect,
 }: {
   passage: ReadingPassage;
-  question: ReadingPassage["questions"][number];
-  selectedAnswer: number | undefined;
-  onSelect: (choice: number) => void;
+  questions: ReadingPassage["questions"];
+  answers: Record<string, number>;
+  onSelect: (id: string, choice: number) => void;
 }) {
   return (
     <>
@@ -144,18 +144,20 @@ export function ReadingView({
           </>
         )}
       </div>
+      {questions.map((question) => (
+      <div key={question.id} className="contents">
       <div className="mt-5 rounded-sm border border-(--color-line) bg-(--color-paper-raised) p-5">
         <p className="text-base leading-relaxed text-(--color-ink)">{question.question}</p>
         <div className="mt-4 space-y-2.5">
           {question.choices.map((choice, i) => {
-            const isSelected = i === selectedAnswer;
+            const isSelected = i === answers[question.id];
             const style = isSelected
               ? "border-(--color-gold) bg-(--color-gold-soft) text-(--color-ink)"
               : "border-(--color-line) bg-(--color-paper-raised) text-(--color-ink)";
             return (
               <button
                 key={i}
-                onClick={() => onSelect(i)}
+                onClick={() => onSelect(question.id, i)}
                 className={`w-full rounded-sm border px-4 py-3 text-left text-sm transition-colors ${style}`}
               >
                 {choice}
@@ -164,6 +166,8 @@ export function ReadingView({
           })}
         </div>
       </div>
+      </div>
+      ))}
     </>
   );
 }

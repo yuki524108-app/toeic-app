@@ -19,7 +19,7 @@ afterEach(() => cleanup());
 
 const rec = (id: string, next: string): ProgressRecord => ({ itemId: id, itemType: "word", itemLevel: 600, easeFactor: 2.5, interval: 1, repetitions: 1, nextReviewDate: next, lastAnsweredAt: "", isCorrect: true });
 const base = (progress: Record<string, ProgressRecord>): AppData => ({ progress, answerHistory: [], dailyLogs: {}, streak: 0, lastStudyDate: null, bookmarks: [], placementTestCompletedAt: "2026-01-01T00:00:00.000Z", mockTestHistory: [], targetScore: null, targetDate: null, dataVersion: 2 });
-const show = (d: AppData) => render(<MemoryRouter><Home data={d} onSetTargetGoal={() => {}} /></MemoryRouter>);
+const show = (d: AppData) => render(<MemoryRouter><Home parts data={d} onSetTargetGoal={() => {}} /></MemoryRouter>);
 
 /** 問題データ全体から数えた「今日復習する」件数（以前のホームの数え方） */
 function dueFromFullData(progress: Record<string, ProgressRecord>) {

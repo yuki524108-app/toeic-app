@@ -3,3 +3,6 @@
 // 実行する環境のタイムゾーンによって結果が変わらないようにする。
 // （アプリ側の tsconfig には Node の型を入れていないため、globalThis 経由で環境変数を設定する）
 (globalThis as unknown as { process: { env: Record<string, string> } }).process.env.TZ = "Asia/Tokyo";
+
+import { ttsOptions } from "../src/lib/tts";
+ttsOptions.cue = false;

@@ -153,14 +153,14 @@ export function ListeningPart2View({
 
 export function ListeningPart34View({
   set,
-  question,
-  selectedAnswer,
+  questions,
+  answers,
   onSelect,
 }: {
   set: ListeningPart34Set;
-  question: ListeningPart34Set["questions"][number];
-  selectedAnswer: number | undefined;
-  onSelect: (choice: number) => void;
+  questions: ListeningPart34Set["questions"];
+  answers: Record<string, number>;
+  onSelect: (id: string, choice: number) => void;
 }) {
   const ttsSupported = isTTSSupported();
   const player = useAudioPlayer();
@@ -203,18 +203,20 @@ export function ListeningPart34View({
 
       <SetGraphic graphic={set.graphic} />
 
+      {questions.map((question) => (
+      <div key={question.id} className="contents">
       <div className="mt-5 rounded-sm border border-(--color-line) bg-(--color-paper-raised) p-5">
         <p className="text-base leading-relaxed text-(--color-ink)">{question.question}</p>
         <div className="mt-4 space-y-2.5">
           {question.choices.map((choice, i) => {
-            const isSelected = i === selectedAnswer;
+            const isSelected = i === answers[question.id];
             const style = isSelected
               ? "border-(--color-gold) bg-(--color-gold-soft) text-(--color-ink)"
               : "border-(--color-line) bg-(--color-paper-raised) text-(--color-ink)";
             return (
               <button
                 key={i}
-                onClick={() => onSelect(i)}
+                onClick={() => onSelect(question.id, i)}
                 className={`flex w-full items-start gap-3 rounded-sm border px-4 py-3 text-left text-sm transition-colors ${style}`}
               >
                 <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full border border-current text-xs font-medium">
@@ -226,6 +228,8 @@ export function ListeningPart34View({
           })}
         </div>
       </div>
+      </div>
+      ))}
     </>
   );
 }

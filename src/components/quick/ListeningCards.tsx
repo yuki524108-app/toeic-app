@@ -1,3 +1,4 @@
+import { SetQuestions } from "./SetQuestions";
 import { SetGraphic } from "../SetGraphic";
 import { useState } from "react";
 import type {
@@ -8,7 +9,7 @@ import type {
 import { isTTSSupported, speakScript, speakSequence, stopSpeaking } from "../../lib/tts";
 import { AudioControls } from "../AudioControls";
 import { BookmarkToggle, NextButton, TtsNotice } from "./shared";
-import { CHOICE_LABELS, choiceStyle, firstUnansweredQuestion } from "./constants";
+import { CHOICE_LABELS, choiceStyle, } from "./constants";
 import type { QuickCardProps } from "./constants";
 import { useAudioPlayer } from "../../lib/useAudioPlayer";
 import { Announce } from "../Announce";
@@ -260,23 +261,12 @@ export function Part34Card({
 }: QuickCardProps & { set: ListeningPart34Set; restored: Record<string, number> }) {
   const ttsSupported = isTTSSupported();
   const player = useAudioPlayer();
-  const firstOpen = firstUnansweredQuestion(
-    set.questions.map((x) => x.id),
-    restored
-  );
-  const [qIndex, setQIndex] = useState(firstOpen === -1 ? set.questions.length - 1 : firstOpen);
-  const [selected, setSelected] = useState<number | null>(
-    firstOpen === -1 ? (restored[set.questions[set.questions.length - 1].id] ?? null) : null
-  );
+  const [answers, setAnswers] = useState<Record<string, number>>(restored);
 
-  const question = set.questions[qIndex];
-  const isLastQuestion = qIndex === set.questions.length - 1;
-  const partLabel = set.partType === "part3" ? "Part 3 ・ 会話問題" : "Part 4 ・ トーク問題";
-
-  function handleSelect(i: number) {
-    if (selected !== null) return;
-    player.stop();
-    setSelected(i);
+  function handleSelect(qi: number, i: number) {
+    const question = set.questions[qi];
+    if (answers[question.id] !== undefined) return;
+    setAnswers((prev) => ({ ...prev, [question.id]: i }));
     onAnswer({
       id: question.id,
       level: question.level,
@@ -287,15 +277,7 @@ export function Part34Card({
     });
   }
 
-  function handleNextQuestion() {
-    if (isLastQuestion) {
-      stopSpeaking();
-      onNext();
-    } else {
-      setSelected(null);
-      setQIndex((n) => n + 1);
-    }
-  }
+  const partLabel = set.partType === "part3" ? "Part 3 ・ 会話問題" : "Part 4 ・ トーク問題";
 
   return (
     <>
@@ -337,72 +319,31 @@ export function Part34Card({
 
       <SetGraphic graphic={set.graphic} />
 
-      <div className="relative mt-5 rounded-sm border border-(--color-line) bg-(--color-paper-raised) p-5">
-        <BookmarkToggle
-          id={question.id}
-          bookmarks={bookmarks}
-          onToggleBookmark={onToggleBookmark}
-        />
-        <p className="text-xs text-(--color-muted)">
-          設問 {qIndex + 1} / {set.questions.length}
-        </p>
-        <p className="mt-1 pr-8 text-base leading-relaxed text-(--color-ink)">
-          {question.question}
-        </p>
-        <div className="mt-4 space-y-2.5">
-          {question.choices.map((choice, i) => (
-            <button
-              key={i}
-              onClick={() => handleSelect(i)}
-              disabled={selected !== null}
-              className={`flex w-full items-start gap-3 rounded-sm border px-4 py-3 text-left text-sm transition-colors ${choiceStyle(
-                selected,
-                i,
-                question.answer
-              )}`}
-            >
-              <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full border border-current text-xs font-medium">
-                {CHOICE_LABELS[i]}
-              </span>
-              <span className="leading-relaxed">{choice}</span>
-            </button>
-          ))}
-        </div>
-
-        {selected !== null && (
-          <div role="region" aria-label="解説" className="mt-4 rounded-sm border border-(--color-line) bg-(--color-paper) p-4">
-            <Announce
-              message={verdictMessage(
-                selected === question.answer,
-                answerLabel(question.choices, question.answer),
-                question.explanation
-              )}
-            />
-            {selected !== question.answer && <MissReasonPicker itemId={question.id} />}
-            <p className="whitespace-pre-line text-sm leading-relaxed text-(--color-ink-soft)">
-              {question.explanation}
-            </p>
-            {isLastQuestion && ttsSupported && (
-              <div className="mt-4 border-t border-(--color-line) pt-3">
-                <p className="text-xs font-medium tracking-wide text-(--color-muted)">
-                  音声スクリプト
+      <SetQuestions
+        questions={set.questions}
+        answers={answers}
+        onSelect={handleSelect}
+        bookmarks={bookmarks}
+        onToggleBookmark={onToggleBookmark}
+        nextLabel={isLast ? "結果を見る" : "次へ"}
+        onNext={() => {
+          stopSpeaking();
+          onNext();
+        }}
+        after={ttsSupported && (
+          <div className="rounded-sm border border-(--color-line) bg-(--color-paper-raised) p-4">
+            <p className="text-xs font-medium tracking-wide text-(--color-muted)">音声スクリプト</p>
+            <div className="mt-2 space-y-1.5 text-sm leading-relaxed text-(--color-ink-soft)">
+              {set.script.map((l, i) => (
+                <p key={i}>
+                  <span className="font-medium text-(--color-ink)">{l.speaker}: </span>
+                  {l.line}
                 </p>
-                <div className="mt-2 space-y-1.5 text-sm leading-relaxed text-(--color-ink-soft)">
-                  {set.script.map((l, i) => (
-                    <p key={i}>
-                      <span className="font-medium text-(--color-ink)">{l.speaker}: </span>
-                      {l.line}
-                    </p>
-                  ))}
-                </div>
-              </div>
-            )}
-            <NextButton onClick={handleNextQuestion}>
-              {isLastQuestion ? (isLast ? "結果を見る" : "次へ") : "次の設問へ"}
-            </NextButton>
+              ))}
+            </div>
           </div>
         )}
-      </div>
+      />
     </>
   );
 }

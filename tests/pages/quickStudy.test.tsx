@@ -79,11 +79,11 @@ describe("すきま時間モード: 出題と結果", () => {
     await start(user, 3);
     await user.click(choiceBtn(0));
     const set = (p34 as { id: string; questions: { answer: number }[] }[]).find((s) => s.id === shownItemId())!;
-    await user.click(screen.getByRole("button", { name: "次の設問へ" }));
     for (let i = 1; i < 3; i++) {
-      await user.click(choiceBtn(set.questions[i].answer));      // 2問目・3問目は正解する
-      await user.click(screen.getByRole("button", { name: i < 2 ? "次の設問へ" : "結果を見る" }));
+      expect(screen.queryByRole("region", { name: "解説" })).toBeNull(); // 全問選ぶまで正誤は出ない
+      await user.click(choiceBtn(i * 4 + set.questions[i].answer));      // 2問目・3問目は正解する
     }
+    await user.click(screen.getByRole("button", { name: "結果を見る" }));
     // 1問目は A を選んだ。正解が A でなければ間違い（正解が A のセットなら、全問正解になるため判定を分ける）
     if (set.questions[0].answer !== 0) {
       expect(screen.getByText("間違えた問題（1問）")).toBeTruthy();
@@ -117,10 +117,11 @@ describe("すきま時間モード: 中断／再開", () => {
     expect(screen.getByText(/1 \/ 3問 解答済み/)).toBeTruthy();
     expect(screen.getByText(/解答済みの設問を飛ばして、続きの設問から再開/)).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "続きから再開" }));
-    expect(screen.getByText(/設問 2 \/ 3/)).toBeTruthy();
+    expect(choiceBtn(0).hasAttribute("disabled")).toBe(true); // 解答済みの設問は選び直せない
     expect(document.body.textContent).toContain(set.questions[1].question);
-    await user.click(choiceBtn(0)); await user.click(screen.getByRole("button", { name: "次の設問へ" }));
-    await user.click(choiceBtn(0)); await user.click(screen.getByRole("button", { name: "結果を見る" }));
+    await user.click(choiceBtn(4));
+    await user.click(choiceBtn(8));
+    await user.click(screen.getByRole("button", { name: "結果を見る" }));
     expect(answers.map((a) => a.itemId)).toEqual(set.questions.map((q) => q.id));   // 3問を1回ずつ
     expect(localStorage.getItem(KEY)).toBeNull();                                    // 終えたので保存は消える
   });

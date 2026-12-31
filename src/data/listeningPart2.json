@@ -4028,7 +4028,7 @@
       "I finished my lunch early."
     ],
     "answer": 1,
-    "explanation": "[質問] When will the renovation of the lobby be finished?\n全訳: ロビーの改装はいつ終わりますか。\n\n[正解] (B) The contractor has stopped giving us dates.\n全訳: 業者はもう日程を言わなくなりました。\n\n[ポイント] 時期は分からない、を事情で伝えています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] When will the renovation of the lobby be finished?\n全訳: ロビーの改装はいつ終わりますか。\n\n[正解] (B) The contractor has stopped giving us dates.\n全訳: 業者はもう日程を言わなくなりました。\n\n[ポイント] 時期は分からない、を事情で伝えています。\n\n[ほかの選択肢]\n(A) 場所の説明で、完成の時期に答えていない。質問の lobby を繰り返すひっかけ。\n(C) finished の繰り返しだが、昼食の話。",
     "level": 800
   },
   {
@@ -4040,7 +4040,7 @@
       "Lead pipes were replaced last year."
     ],
     "answer": 0,
-    "explanation": "[質問] Who's going to lead the client tour on Friday?\n全訳: 金曜の顧客見学は誰が案内しますか。\n\n[正解] (A) Didn't you get Monica's e-mail?\n全訳: モニカのメールは届いていませんか。\n\n[ポイント] 「メールに書いてある」という意味の聞き返しです。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Who's going to lead the client tour on Friday?\n全訳: 金曜の顧客見学は誰が案内しますか。\n\n[正解] (A) Didn't you get Monica's e-mail?\n全訳: モニカのメールは届いていませんか。\n\n[ポイント] 「メールに書いてある」という意味の聞き返しです。\n\n[ほかの選択肢]\n(B) 所要時間の説明で、Who（担当者）に答えていない。\n(C) lead は「鉛」。「案内する」の lead との同音異義語。",
     "level": 850
   },
   {
@@ -4052,7 +4052,7 @@
       "Their calendar fills up fast in December."
     ],
     "answer": 2,
-    "explanation": "[質問] Should we book the caterer now or wait?\n全訳: 仕出し業者は今予約しますか、待ちますか。\n\n[正解] (C) Their calendar fills up fast in December.\n全訳: あそこは12月の予定がすぐ埋まります。\n\n[ポイント] 「今予約すべき」を理由で示しています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Should we book the caterer now or wait?\n全訳: 仕出し業者は今予約しますか、待ちますか。\n\n[正解] (C) Their calendar fills up fast in December.\n全訳: あそこは12月の予定がすぐ埋まります。\n\n[ポイント] 「今予約すべき」を理由で示しています。\n\n[ほかの選択肢]\n(A) read は book（本）の話で、「予約する」の book とのひっかけ。\n(B) waiter は wait と音が似ているだけで、店員の感想。",
     "level": 800
   },
   {
@@ -4064,7 +4064,7 @@
       "The ship is larger than I expected."
     ],
     "answer": 0,
-    "explanation": "[質問] Why hasn't the shipment cleared customs yet?\n全訳: 積荷はなぜまだ通関していないのですか。\n\n[正解] (A) I've been out of the office all week.\n全訳: 今週はずっと社外にいたので。\n\n[ポイント] 理由を知らない事情を述べ、答えられないことを伝えます。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Why hasn't the shipment cleared customs yet?\n全訳: 積荷はなぜまだ通関していないのですか。\n\n[正解] (A) I've been out of the office all week.\n全訳: 今週はずっと社外にいたので。\n\n[ポイント] 理由を知らない事情を述べ、答えられないことを伝えます。\n\n[ほかの選択肢]\n(B) Why に Yes では答えられない。customers は customs と似た音。\n(C) ship は shipment と似た音で、船の大きさの話。",
     "level": 900
   },
   {
@@ -4076,7 +4076,7 @@
       "I shifted the desk yesterday."
     ],
     "answer": 0,
-    "explanation": "[質問] Could you cover my shift on Saturday?\n全訳: 土曜のシフトを代わってもらえますか。\n\n[正解] (A) What time does it start?\n全訳: 何時からですか。\n\n[ポイント] 引き受けるか決める前に条件を確認しています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Could you cover my shift on Saturday?\n全訳: 土曜のシフトを代わってもらえますか。\n\n[正解] (A) What time does it start?\n全訳: 何時からですか。\n\n[ポイント] 引き受けるか決める前に条件を確認しています。\n\n[ほかの選択肢]\n(B) cover は「表紙」。「代わりに入る」の意味ではない。\n(C) shifted は「動かした」。勤務の shift とは別。",
     "level": 850
   },
   {
@@ -4088,7 +4088,7 @@
       "There's a training session at two."
     ],
     "answer": 2,
-    "explanation": "[質問] The new scheduling software is pretty confusing, isn't it?\n全訳: 新しい予定管理ソフトは分かりにくいですね。\n\n[正解] (C) There's a training session at two.\n全訳: 2時に研修がありますよ。\n\n[ポイント] 同意の代わりに解決策を示しています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] The new scheduling software is pretty confusing, isn't it?\n全訳: 新しい予定管理ソフトは分かりにくいですね。\n\n[正解] (C) There's a training session at two.\n全訳: 2時に研修がありますよ。\n\n[ポイント] 同意の代わりに解決策を示しています。\n\n[ほかの選択肢]\n(A) No の後が引っ越し業者の予定で、ソフトの話ではない。\n(B) pretty は「きれいな」。「かなり」の pretty とのひっかけ。",
     "level": 800
   },
   {
@@ -4100,7 +4100,7 @@
       "You might want to keep your fan for now."
     ],
     "answer": 2,
-    "explanation": "[質問] Has the maintenance crew fixed the air conditioner yet?\n全訳: 保守の人はもうエアコンを直しましたか。\n\n[正解] (C) You might want to keep your fan for now.\n全訳: 扇風機はまだ片付けないほうがいいですよ。\n\n[ポイント] 扇風機が必要、つまりまだ直っていないという意味です。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Has the maintenance crew fixed the air conditioner yet?\n全訳: 保守の人はもうエアコンを直しましたか。\n\n[正解] (C) You might want to keep your fan for now.\n全訳: 扇風機はまだ片付けないほうがいいですよ。\n\n[ポイント] 扇風機が必要、つまりまだ直っていないという意味です。\n\n[ほかの選択肢]\n(A) air fare は「航空運賃」で、エアコンとは無関係。\n(B) fixed は「（食事を）作った」。修理の fix とは別。",
     "level": 850
   },
   {
@@ -4112,7 +4112,7 @@
       "The vending machine takes credit cards."
     ],
     "answer": 0,
-    "explanation": "[質問] Have you decided which vendor to go with?\n全訳: どの業者にするか決めましたか。\n\n[正解] (A) We're still waiting on one more quote.\n全訳: あと1社の見積もりを待っています。\n\n[ポイント] まだ決めていないことを理由で伝えます。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Have you decided which vendor to go with?\n全訳: どの業者にするか決めましたか。\n\n[正解] (A) We're still waiting on one more quote.\n全訳: あと1社の見積もりを待っています。\n\n[ポイント] まだ決めていないことを理由で伝えます。\n\n[ほかの選択肢]\n(B) go with を「一緒に行く」に取り違えた応答。業者選びに答えていない。\n(C) vending は vendor と似た音で、自販機の話。",
     "level": 900
   },
   {
@@ -4124,7 +4124,7 @@
       "The view from the room is great."
     ],
     "answer": 1,
-    "explanation": "[質問] How did the interview with the candidate go?\n全訳: 候補者の面接はどうでしたか。\n\n[正解] (B) We're inviting her back next week.\n全訳: 来週もう一度来てもらいます。\n\n[ポイント] 次の選考に呼ぶことから、好評だと分かります。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] How did the interview with the candidate go?\n全訳: 候補者の面接はどうでしたか。\n\n[正解] (B) We're inviting her back next week.\n全訳: 来週もう一度来てもらいます。\n\n[ポイント] 次の選考に呼ぶことから、好評だと分かります。\n\n[ほかの選択肢]\n(A) How を移動手段や時間の質問に取り違えている。\n(C) interview の view だけを拾ったひっかけ。",
     "level": 850
   },
   {
@@ -4136,7 +4136,7 @@
       "I'll see you in aisle four."
     ],
     "answer": 0,
-    "explanation": "[質問] Would you like the window seat or the aisle?\n全訳: 窓側と通路側のどちらがいいですか。\n\n[正解] (A) Whichever has more room for my laptop.\n全訳: パソコンを広げられるほうをお願いします。\n\n[ポイント] 条件を伝えて、席の選択を相手に任せています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Would you like the window seat or the aisle?\n全訳: 窓側と通路側のどちらがいいですか。\n\n[正解] (A) Whichever has more room for my laptop.\n全訳: パソコンを広げられるほうをお願いします。\n\n[ポイント] 条件を伝えて、席の選択を相手に任せています。\n\n[ほかの選択肢]\n(B) window を繰り返すが、席の希望ではなく掃除の話。\n(C) aisle を繰り返すが、売り場の通路番号の話。",
     "level": 800
   },
   {
@@ -4148,7 +4148,7 @@
       "It was pushed back to four."
     ],
     "answer": 2,
-    "explanation": "[質問] Aren't you supposed to be at the budget meeting?\n全訳: 予算会議に出ているはずでは。\n\n[正解] (C) It was pushed back to four.\n全訳: 4時に延期されました。\n\n[ポイント] 今ここにいる理由を述べています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Aren't you supposed to be at the budget meeting?\n全訳: 予算会議に出ているはずでは。\n\n[正解] (C) It was pushed back to four.\n全訳: 4時に延期されました。\n\n[ポイント] 今ここにいる理由を述べています。\n\n[ほかの選択肢]\n(A) suppose は「思う」。supposed to（〜のはず）とは別で、値段の話。\n(B) meeting の met を使った過去の出会いの話。",
     "level": 850
   },
   {
@@ -4160,7 +4160,7 @@
       "The spring in this pen is broken."
     ],
     "answer": 0,
-    "explanation": "[質問] Why don't we move the product launch to spring?\n全訳: 商品の発売を春に移しませんか。\n\n[正解] (A) Marketing has already printed the materials.\n全訳: 販促部がもう資料を刷ってしまいました。\n\n[ポイント] 提案に反対する理由を示しています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Why don't we move the product launch to spring?\n全訳: 商品の発売を春に移しませんか。\n\n[正解] (A) Marketing has already printed the materials.\n全訳: 販促部がもう資料を刷ってしまいました。\n\n[ポイント] 提案に反対する理由を示しています。\n\n[ほかの選択肢]\n(B) Why don't we は提案なので、Because で理由は答えない。lunch は launch と似た音。\n(C) spring は「ばね」。季節の春ではない。",
     "level": 900
   },
   {
@@ -4172,7 +4172,7 @@
       "There are instructions taped inside the panel."
     ],
     "answer": 2,
-    "explanation": "[質問] Do you know how to reset the security alarm?\n全訳: 警報の解除のしかたを知っていますか。\n\n[正解] (C) There are instructions taped inside the panel.\n全訳: パネルの内側に手順が貼ってあります。\n\n[ポイント] 自分で説明する代わりに情報の場所を示します。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Do you know how to reset the security alarm?\n全訳: 警報の解除のしかたを知っていますか。\n\n[正解] (C) There are instructions taped inside the panel.\n全訳: パネルの内側に手順が貼ってあります。\n\n[ポイント] 自分で説明する代わりに情報の場所を示します。\n\n[ほかの選択肢]\n(A) alarm は目覚まし時計の話で、警報の解除ではない。\n(B) security を繰り返すだけで、警備員の身長の話。",
     "level": 800
   },
   {
@@ -4184,7 +4184,7 @@
       "I'm free of any allergies."
     ],
     "answer": 0,
-    "explanation": "[質問] Is the conference room free this afternoon?\n全訳: 午後、会議室は空いていますか。\n\n[正解] (A) The online calendar is more up to date than I am.\n全訳: 私より予定表のほうが正確ですよ。\n\n[ポイント] 「予定表を見て」という間接的な応答です。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Is the conference room free this afternoon?\n全訳: 午後、会議室は空いていますか。\n\n[正解] (A) The online calendar is more up to date than I am.\n全訳: 私より予定表のほうが正確ですよ。\n\n[ポイント] 「予定表を見て」という間接的な応答です。\n\n[ほかの選択肢]\n(B) conference は「会議という催し」、free は「無料」の意味。\n(C) free of は「〜がない」で、部屋の空きではない。",
     "level": 850
   },
   {
@@ -4196,7 +4196,7 @@
       "Yes, I got it at a discount."
     ],
     "answer": 1,
-    "explanation": "[質問] I can't get the projector to connect to my laptop.\n全訳: プロジェクターがパソコンにつながりません。\n\n[正解] (B) Room B's has been working fine all week.\n全訳: B室の機器は今週ずっと正常ですよ。\n\n[ポイント] 部屋を移るという解決策を暗に示しています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] I can't get the projector to connect to my laptop.\n全訳: プロジェクターがパソコンにつながりません。\n\n[正解] (B) Room B's has been working fine all week.\n全訳: B室の機器は今週ずっと正常ですよ。\n\n[ポイント] 部屋を移るという解決策を暗に示しています。\n\n[ほかの選択肢]\n(A) project は projector と似た音で、締め切りの話。\n(C) got を繰り返すが、値引きの話で接続の不具合に触れていない。",
     "level": 900
   },
   {
@@ -4208,7 +4208,7 @@
       "A pair of technicians."
     ],
     "answer": 0,
-    "explanation": "[質問] How much will it cost to repair the copier?\n全訳: コピー機の修理はいくらかかりますか。\n\n[正解] (A) It's still under warranty.\n全訳: まだ保証期間内です。\n\n[ポイント] 費用はかからない、という意味です。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] How much will it cost to repair the copier?\n全訳: コピー機の修理はいくらかかりますか。\n\n[正解] (A) It's still under warranty.\n全訳: まだ保証期間内です。\n\n[ポイント] 費用はかからない、という意味です。\n\n[ほかの選択肢]\n(B) copy（複製）の枚数で、修理代ではない。\n(C) 人数の答えで、How much（金額）に合わない。",
     "level": 800
   },
   {
@@ -4220,7 +4220,7 @@
       "My flight got canceled, actually."
     ],
     "answer": 2,
-    "explanation": "[質問] When are you leaving for the trade show?\n全訳: 展示会にはいつ出発しますか。\n\n[正解] (C) My flight got canceled, actually.\n全訳: 実は飛行機が欠航になりました。\n\n[ポイント] 予定が崩れたことを伝えています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] When are you leaving for the trade show?\n全訳: 展示会にはいつ出発しますか。\n\n[正解] (C) My flight got canceled, actually.\n全訳: 実は飛行機が欠航になりました。\n\n[ポイント] 予定が崩れたことを伝えています。\n\n[ほかの選択肢]\n(A) left は「置いた」。leave（出発する）とは別。\n(B) show を繰り返すが、感想であり出発日ではない。",
     "level": 850
   },
   {
@@ -4232,7 +4232,7 @@
       "It was advertised online."
     ],
     "answer": 1,
-    "explanation": "[質問] Who approved this advertisement?\n全訳: この広告は誰が承認したのですか。\n\n[正解] (B) Is something wrong with it?\n全訳: 何か問題がありましたか。\n\n[ポイント] 質問の意図を察して聞き返しています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Who approved this advertisement?\n全訳: この広告は誰が承認したのですか。\n\n[正解] (B) Is something wrong with it?\n全訳: 何か問題がありましたか。\n\n[ポイント] 質問の意図を察して聞き返しています。\n\n[ほかの選択肢]\n(A) proof は approve と似た音。校正刷りの場所で、人を答えていない。\n(C) advertisement に似た語の繰り返しで、掲載場所の話。",
     "level": 900
   },
   {
@@ -4244,7 +4244,7 @@
       "I'll size up the situation."
     ],
     "answer": 1,
-    "explanation": "[質問] Can I get this jacket in a smaller size?\n全訳: この上着の小さいサイズはありますか。\n\n[正解] (B) What you see on the rack is all we have.\n全訳: ラックに出ているものがすべてです。\n\n[ポイント] 出ていないサイズは無い、という意味です。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Can I get this jacket in a smaller size?\n全訳: この上着の小さいサイズはありますか。\n\n[正解] (B) What you see on the rack is all we have.\n全訳: ラックに出ているものがすべてです。\n\n[ポイント] 出ていないサイズは無い、という意味です。\n\n[ほかの選択肢]\n(A) small を繰り返すが、荷物の大きさの話。\n(C) size up は「見極める」で、服のサイズではない。",
     "level": 800
   },
   {
@@ -4256,7 +4256,7 @@
       "Two of them resigned."
     ],
     "answer": 0,
-    "explanation": "[質問] Which of these two designs do you prefer?\n全訳: 2つのデザインのどちらがいいですか。\n\n[正解] (A) Has the client seen either one?\n全訳: 顧客はどちらかを見ましたか。\n\n[ポイント] 選ぶ前に必要な情報を確認しています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Which of these two designs do you prefer?\n全訳: 2つのデザインのどちらがいいですか。\n\n[正解] (A) Has the client seen either one?\n全訳: 顧客はどちらかを見ましたか。\n\n[ポイント] 選ぶ前に必要な情報を確認しています。\n\n[ほかの選択肢]\n(B) referred は prefer と似た音。紹介の話で、好みを答えていない。\n(C) Two を繰り返すが、退職の話。",
     "level": 850
   },
   {
@@ -4268,7 +4268,7 @@
       "Is today the thirtieth already?"
     ],
     "answer": 2,
-    "explanation": "[質問] You've submitted your travel receipts, haven't you?\n全訳: 出張の領収書は出しましたよね。\n\n[正解] (C) Is today the thirtieth already?\n全訳: 今日はもう30日ですか。\n\n[ポイント] 締め切り日を忘れていて、まだ出していないことを示します。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] You've submitted your travel receipts, haven't you?\n全訳: 出張の領収書は出しましたよね。\n\n[正解] (C) Is today the thirtieth already?\n全訳: 今日はもう30日ですか。\n\n[ポイント] 締め切り日を忘れていて、まだ出していないことを示します。\n\n[ほかの選択肢]\n(A) receipts と似た received を使った、歓迎の話。\n(B) travel を繰り返すだけで、提出したかに答えていない。",
     "level": 900
   },
   {
@@ -4280,7 +4280,7 @@
       "I expect her around ten."
     ],
     "answer": 1,
-    "explanation": "[質問] What did the inspector say about the kitchen?\n全訳: 検査官は厨房について何と言いましたか。\n\n[正解] (B) We passed with one minor note.\n全訳: 軽い指摘1件で合格しました。\n\n[ポイント] 検査結果そのものを答えています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] What did the inspector say about the kitchen?\n全訳: 検査官は厨房について何と言いましたか。\n\n[正解] (B) We passed with one minor note.\n全訳: 軽い指摘1件で合格しました。\n\n[ポイント] 検査結果そのものを答えています。\n\n[ほかの選択肢]\n(A) kitchen の位置の説明で、検査官の発言ではない。\n(C) her の到着時刻の予想で、指摘内容に答えていない。",
     "level": 800
   },
   {
@@ -4292,7 +4292,7 @@
       "I didn't catch his name."
     ],
     "answer": 1,
-    "explanation": "[質問] Shouldn't we order more name tags for the seminar?\n全訳: セミナーの名札を追加注文すべきでは。\n\n[正解] (B) Registration closed at forty, and we have fifty.\n全訳: 申し込みは40人で締め切り、名札は50枚あります。\n\n[ポイント] 数を示して「不要」と伝えています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Shouldn't we order more name tags for the seminar?\n全訳: セミナーの名札を追加注文すべきでは。\n\n[正解] (B) Registration closed at forty, and we have fifty.\n全訳: 申し込みは40人で締め切り、名札は50枚あります。\n\n[ポイント] 数を示して「不要」と伝えています。\n\n[ほかの選択肢]\n(A) order は「順番」。「注文する」の order とは別。\n(C) name を繰り返すが、名札を注文するかに答えていない。",
     "level": 850
   },
   {
@@ -4304,7 +4304,7 @@
       "Two people from accounting offered to help."
     ],
     "answer": 2,
-    "explanation": "[質問] How are we going to meet the Friday deadline?\n全訳: 金曜の締め切りにどう間に合わせますか。\n\n[正解] (C) Two people from accounting offered to help.\n全訳: 経理の2人が手伝いを申し出てくれました。\n\n[ポイント] 人手を確保したことが方法の答えです。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] How are we going to meet the Friday deadline?\n全訳: 金曜の締め切りにどう間に合わせますか。\n\n[正解] (C) Two people from accounting offered to help.\n全訳: 経理の2人が手伝いを申し出てくれました。\n\n[ポイント] 人手を確保したことが方法の答えです。\n\n[ほかの選択肢]\n(A) meet を「会う」に取り違え、場所を答えている。\n(B) dead は deadline の一部の音を使ったひっかけ。",
     "level": 900
   },
   {
@@ -4316,7 +4316,7 @@
       "The bottle is completely empty."
     ],
     "answer": 1,
-    "explanation": "[質問] Why is the parking lot so empty today?\n全訳: 今日は駐車場がなぜこんなに空いているのですか。\n\n[正解] (B) Isn't it a company holiday at head office?\n全訳: 本社は会社の休日ではなかったですか。\n\n[ポイント] 推測を疑問の形で述べています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Why is the parking lot so empty today?\n全訳: 今日は駐車場がなぜこんなに空いているのですか。\n\n[正解] (B) Isn't it a company holiday at head office?\n全訳: 本社は会社の休日ではなかったですか。\n\n[ポイント] 推測を疑問の形で述べています。\n\n[ほかの選択肢]\n(A) parking の park を繰り返すが、自分の駐車場所の話。\n(C) empty の繰り返しで、瓶の話。",
     "level": 800
   },
   {
@@ -4328,7 +4328,7 @@
       "He proposed a different date."
     ],
     "answer": 1,
-    "explanation": "[質問] Would you mind looking over my proposal?\n全訳: 企画書に目を通してもらえますか。\n\n[正解] (B) I'm tied up until three.\n全訳: 3時まで手が離せません。\n\n[ポイント] 今は無理だが後なら可能、と伝えます。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Would you mind looking over my proposal?\n全訳: 企画書に目を通してもらえますか。\n\n[正解] (B) I'm tied up until three.\n全訳: 3時まで手が離せません。\n\n[ポイント] 今は無理だが後なら可能、と伝えます。\n\n[ほかの選択肢]\n(A) overlooks は「見渡せる」。look over（目を通す）とは別。\n(C) proposed は proposal の派生語で、日程の話。",
     "level": 850
   },
   {
@@ -4340,7 +4340,7 @@
       "Her nameplate is still on the door, for now."
     ],
     "answer": 2,
-    "explanation": "[質問] Did Ms. Rivera accept the transfer to the Denver office?\n全訳: リベラさんはデンバーへの異動を受けましたか。\n\n[正解] (C) Her nameplate is still on the door, for now.\n全訳: 今のところ、ドアの名札はそのままです。\n\n[ポイント] \"for now\" で、いずれ異動するらしいことをほのめかしています。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Did Ms. Rivera accept the transfer to the Denver office?\n全訳: リベラさんはデンバーへの異動を受けましたか。\n\n[正解] (C) Her nameplate is still on the door, for now.\n全訳: 今のところ、ドアの名札はそのままです。\n\n[ポイント] \"for now\" で、いずれ異動するらしいことをほのめかしています。\n\n[ほかの選択肢]\n(A) transfer は「送金」。異動の意味ではない。\n(B) accept と似た except を使ったひっかけで、返事になっていない。",
     "level": 900
   },
   {
@@ -4352,7 +4352,7 @@
       "They were produced in Vietnam."
     ],
     "answer": 1,
-    "explanation": "[質問] Where should I put these sample products?\n全訳: この商品見本はどこに置きますか。\n\n[正解] (B) Ask whoever's setting up the display.\n全訳: 展示の準備をしている人に聞いてください。\n\n[ポイント] 担当者を示す応答です。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Where should I put these sample products?\n全訳: この商品見本はどこに置きますか。\n\n[正解] (B) Ask whoever's setting up the display.\n全訳: 展示の準備をしている人に聞いてください。\n\n[ポイント] 担当者を示す応答です。\n\n[ほかの選択肢]\n(A) products に関連する design の好みで、置き場所ではない。\n(C) 生産地の説明で、Where to put に答えていない。",
     "level": 800
   },
   {
@@ -4364,7 +4364,7 @@
       "The printer's model name is on the back label."
     ],
     "answer": 0,
-    "explanation": "[質問] Do you want me to print the handouts in color?\n全訳: 配布資料はカラーで印刷しますか。\n\n[正解] (A) The charts won't make sense otherwise.\n全訳: そうしないとグラフが分かりません。\n\n[ポイント] \"otherwise\" は「カラーでなければ」の意味です。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] Do you want me to print the handouts in color?\n全訳: 配布資料はカラーで印刷しますか。\n\n[正解] (A) The charts won't make sense otherwise.\n全訳: そうしないとグラフが分かりません。\n\n[ポイント] \"otherwise\" は「カラーでなければ」の意味です。\n\n[ほかの選択肢]\n(B) hand は「渡す」。handouts の一部を使ったひっかけ。\n(C) print の繰り返しで、色刷りにするかに答えていない。",
     "level": 850
   },
   {
@@ -4376,7 +4376,7 @@
       "So did the rest of us."
     ],
     "answer": 2,
-    "explanation": "[質問] I thought the audit was scheduled for next month.\n全訳: 監査は来月の予定だと思っていました。\n\n[正解] (C) So did the rest of us.\n全訳: みんなそう思っていました。\n\n[ポイント] \"So did ...\" は「〜もそう思っていた」という同意です。\nほかの2つは、質問の単語や似た音を使ったひっかけで、返事になっていません。",
+    "explanation": "[質問] I thought the audit was scheduled for next month.\n全訳: 監査は来月の予定だと思っていました。\n\n[正解] (C) So did the rest of us.\n全訳: みんなそう思っていました。\n\n[ポイント] \"So did ...\" は「〜もそう思っていた」という同意です。\n\n[ほかの選択肢]\n(A) auditorium は audit と似た音で、座席数の話。\n(B) thought を「思いついた」に取り違えた、題名の話。",
     "level": 900
   }
 ]

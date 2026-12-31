@@ -21,13 +21,13 @@ const LISTENING_ITEM_TYPES: ItemType[] = [
 function accuracyToScore(accuracy: number): number {
   const table: [number, number, number][] = [
     // [正答率の上限, 開始スコア, 終了スコア]
-    [0.2, 5, 150],
-    [0.4, 150, 250],
-    [0.6, 250, 350],
-    [0.75, 350, 400],
-    [0.85, 400, 425],
-    [0.93, 425, 450],
-    [0.97, 450, 470],
+    [0.25, 5, 80],
+    [0.4, 80, 150],
+    [0.6, 150, 260],
+    [0.75, 260, 330],
+    [0.85, 330, 390],
+    [0.93, 390, 440],
+    [0.97, 440, 470],
     [1.0, 470, 495],
   ];
 
@@ -74,7 +74,7 @@ export function scoreFromResults(
       ? correctItemLevels.reduce((sum, l) => sum + l, 0) /
         correctItemLevels.length
       : 600;
-  const levelAdjustment = (avgLevel - 600) * 0.05;
+  const levelAdjustment = (avgLevel - 730) * 0.1;
   return Math.round(Math.min(495, Math.max(5, baseScore + levelAdjustment)));
 }
 

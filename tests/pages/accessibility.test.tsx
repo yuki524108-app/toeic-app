@@ -22,9 +22,9 @@ describe("画面遷移", () => {
     expect(document.activeElement).toBe(document.body);
     expect(document.title).toBe("TOEIC Drill");
 
-    await user.click(screen.getByRole("link", { name: "文法" }));
+    await user.click(screen.getByRole("link", { name: "パート別" }));
     await waitFor(() => expect(document.activeElement?.id).toBe("main"));
-    expect(document.title).toBe("文法問題 | TOEIC Drill");
+    expect(document.title).toBe("パート別学習 | TOEIC Drill");
   });
 });
 

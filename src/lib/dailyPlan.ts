@@ -209,7 +209,10 @@ export function buildDailyPlan(data: AppData, pools: QuickPools, opts: PlanOptio
   const all: Classified[] = categories
     .flatMap((c) => toQuickItems(c, pools))
     .map((q) => classify(q, data, weak, typeIndex, today))
-    .filter((c) => !only || only.includes(c.reason));
+    .filter((c) => !only || only.includes(c.reason))
+    // Part 6は1セット4問で目立つので、新規・おさらいは3割に絞る
+    .filter((c) => !!only || categories.length === 1 || c.q.kind !== "part6" ||
+      (c.reason !== "new" && c.reason !== "other") || rng() < 0.3);
 
   // 種類ごとの候補（優先度順→同順位はランダム→カテゴリを順番に）
   const bucket = (reason: PlanReason): Classified[] => {
@@ -233,6 +236,8 @@ export function buildDailyPlan(data: AppData, pools: QuickPools, opts: PlanOptio
       if (pickedIds.has(c.q.item.id)) continue;
       const w = quickWeight(c.q);
       if (w > left) continue;
+      // Part 6は1回のおすすめで1セットまで
+      if (c.q.kind === "part6" && categories.length > 1 && picked.some((x) => x.q.kind === "part6")) continue;
       picked.push(c);
       pickedIds.add(c.q.item.id);
       left -= w;

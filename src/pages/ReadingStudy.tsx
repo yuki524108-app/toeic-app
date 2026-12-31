@@ -1,3 +1,4 @@
+import { SetQuestions } from "../components/quick/SetQuestions";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import readings from "../data/readings.json";
@@ -9,12 +10,9 @@ import {
   modeLabel,
   emptyMessage,
 } from "../lib/studyQueue";
-import { EmptyState, DoneState, BookmarkIcon } from "./WordStudy";
+import { EmptyState, DoneState } from "./WordStudy";
 import { QuestionDetail, PassageDetail } from "../components/StudyDetail";
-import { Announce } from "../components/Announce";
-import { answerLabel, verdictMessage } from "../lib/announce";
 import { FocusLabel } from "../components/FocusLabel";
-import { MissReasonPicker } from "../components/MissReasonPicker";
 import { BridgePanel } from "../components/BridgePanel";
 
 const passages = readings as ReadingPassage[];
@@ -39,8 +37,7 @@ export default function ReadingStudy({
   );
 
   const [passageIndex, setPassageIndex] = useState(0);
-  const [questionIndex, setQuestionIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
+  const [answers, setAnswers] = useState<Record<string, number>>({});
   const [sessionCorrect, setSessionCorrect] = useState(0);
   const [sessionTotal, setSessionTotal] = useState(0);
 
@@ -55,33 +52,20 @@ export default function ReadingStudy({
     return <DoneState correct={sessionCorrect} total={sessionTotal} label="リーディング" />;
   }
 
-  const currentQuestion = currentPassage.questions[questionIndex];
-  const isBookmarked = data.bookmarks.includes(currentQuestion.id);
-
-  function handleSelect(choiceIndex: number) {
-    if (selected !== null) return;
-    setSelected(choiceIndex);
-    const correct = choiceIndex === currentQuestion.answer;
-    const record = updateProgress(
-      currentQuestion.id,
-      "reading",
-      currentQuestion.level,
-      correct,
-      data.progress[currentQuestion.id]
-    );
-    onAnswer(record);
+  function handleSelect(qi: number, choiceIndex: number) {
+    const question = currentPassage.questions[qi];
+    if (answers[question.id] !== undefined) return;
+    setAnswers((prev) => ({ ...prev, [question.id]: choiceIndex }));
+    const correct = choiceIndex === question.answer;
+    onAnswer(updateProgress(question.id, "reading", question.level, correct, data.progress[question.id]));
     setSessionTotal((t) => t + 1);
     if (correct) setSessionCorrect((c) => c + 1);
   }
 
   function handleNext() {
-    setSelected(null);
-    if (questionIndex + 1 < currentPassage.questions.length) {
-      setQuestionIndex((i) => i + 1);
-    } else {
-      setQuestionIndex(0);
-      setPassageIndex((i) => i + 1);
-    }
+    setAnswers({});
+    setPassageIndex((i) => i + 1);
+    window.scrollTo?.(0, 0);
   }
 
   return (
@@ -130,89 +114,35 @@ export default function ReadingStudy({
         )}
       </div>
 
-      <div className="relative mt-5 rounded-sm border border-(--color-line) bg-(--color-paper-raised) p-5">
-        <button
-          onClick={() => onToggleBookmark(currentQuestion.id)}
-          aria-label={isBookmarked ? "ブックマークを外す" : "ブックマークする"}
-          className="absolute right-3 top-3 z-10 p-1.5"
-        >
-          <BookmarkIcon filled={isBookmarked} />
-        </button>
-
-        <p className="pr-8 text-base leading-relaxed text-(--color-ink)">
-          {currentQuestion.question}
-        </p>
-        <div className="mt-4 space-y-2.5">
-          {currentQuestion.choices.map((choice, i) => {
-            const isCorrectChoice = i === currentQuestion.answer;
-            const isSelected = i === selected;
-            let style =
-              "border-(--color-line) bg-(--color-paper-raised) text-(--color-ink)";
-            if (selected !== null) {
-              if (isCorrectChoice) {
-                style =
-                  "border-(--color-correct) bg-(--color-correct-soft) text-(--color-correct)";
-              } else if (isSelected) {
-                style =
-                  "border-(--color-incorrect) bg-(--color-incorrect-soft) text-(--color-incorrect)";
-              } else {
-                style =
-                  "border-(--color-line) bg-(--color-paper-raised) text-(--color-muted)";
-              }
-            }
-            return (
-              <button
-                key={i}
-                onClick={() => handleSelect(i)}
-                disabled={selected !== null}
-                className={`w-full rounded-sm border px-4 py-3 text-left text-sm transition-colors ${style}`}
-              >
-                {choice}
-              </button>
-            );
-          })}
-        </div>
-
-        {selected !== null && (
-          <div role="region" aria-label="解説" className="mt-4 rounded-sm border border-(--color-line) bg-(--color-paper) p-4">
-            <Announce
-              message={verdictMessage(
-                selected === currentQuestion.answer,
-                answerLabel(currentQuestion.choices, currentQuestion.answer),
-                currentQuestion.explanation
+      <SetQuestions
+        key={currentPassage.id}
+        questions={currentPassage.questions}
+        answers={answers}
+        onSelect={handleSelect}
+        bookmarks={data.bookmarks}
+        onToggleBookmark={onToggleBookmark}
+        nextLabel="次へ"
+        onNext={handleNext}
+        renderExtra={(qi) => {
+          const q = currentPassage.questions[qi];
+          return (
+            <>
+              {answers[q.id] !== q.answer && (
+                <BridgePanel kind="reading" itemId={q.id} record={data.progress[q.id]} />
               )}
-            />
-            {selected !== currentQuestion.answer && <MissReasonPicker itemId={currentQuestion.id} />}
-            {selected !== currentQuestion.answer && (
-              <BridgePanel kind="reading" itemId={currentQuestion.id} record={data.progress[currentQuestion.id]} />
-            )}
-            <p className="whitespace-pre-line text-sm leading-relaxed text-(--color-ink-soft)">
-              {currentQuestion.explanation}
-            </p>
-            <QuestionDetail
-              questionJa={currentQuestion.questionJa}
-              choices={currentQuestion.choices}
-              choicesJa={currentQuestion.choicesJa}
-              answer={currentQuestion.answer}
-              detail={currentQuestion.explanationDetail}
-            />
-            <PassageDetail
-              texts={[
-                { label: currentPassage.title, ja: currentPassage.passageJa },
-                { label: currentPassage.title2, ja: currentPassage.passage2Ja },
-                { label: currentPassage.title3, ja: currentPassage.passage3Ja },
-              ]}
-              vocab={currentPassage.vocab}
-            />
-            <button
-              onClick={handleNext}
-              className="mt-4 w-full rounded-sm bg-(--color-ink) py-3 text-sm font-medium text-(--color-paper)"
-            >
-              次へ
-            </button>
-          </div>
-        )}
-      </div>
+              <QuestionDetail questionJa={q.questionJa} choices={q.choices} choicesJa={q.choicesJa} answer={q.answer} detail={q.explanationDetail} />
+            </>
+          );
+        }}
+        after={<PassageDetail
+          texts={[
+            { label: currentPassage.title, ja: currentPassage.passageJa },
+            { label: currentPassage.title2, ja: currentPassage.passage2Ja },
+            { label: currentPassage.title3, ja: currentPassage.passage3Ja },
+          ]}
+          vocab={currentPassage.vocab}
+        />}
+      />
     </div>
   );
 }

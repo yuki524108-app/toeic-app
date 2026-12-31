@@ -145,6 +145,16 @@ export function speak(
   });
 }
 
+/** 合図の有無（テストでは切る） */
+export const ttsOptions = { cue: true };
+
+/** 端末やBluetoothは鳴り始めが欠けるので、本文の前に短い合図を読む */
+async function warmUp(rate: number, voice?: SpeechSynthesisVoice, stoppedRef?: { current: boolean }) {
+  if (!ttsOptions.cue || stoppedRef?.current) return;
+  await speak("Listen.", rate, voice);
+  await new Promise((r) => setTimeout(r, 100));
+}
+
 /**
  * 複数の英文を順番に読み上げる（設問→選択肢A→B→Cなど）。
  * 各文の間に短い無音区間を挟む。stoppedRef.current が true になったら
@@ -163,6 +173,7 @@ export async function speakSequence(
   const pauseMs = options?.pauseMs ?? 700;
   // 選択肢の並びが変わっても同じ声になるよう、並べ替えてから番号を決める
   const voice = await voiceForText([...texts].sort().join("|"));
+  await warmUp(rate, voice, options?.stoppedRef);
 
   for (let i = 0; i < texts.length; i++) {
     if (options?.stoppedRef?.current) return;
@@ -197,6 +208,7 @@ export async function speakScript(
     lines.map((l) => l.speaker),
     lines.map((l) => l.line).join("|")
   );
+  await warmUp(rate, speakerVoice.get(lines[0]?.speaker), options?.stoppedRef);
 
   for (let i = 0; i < lines.length; i++) {
     if (options?.stoppedRef?.current) return;

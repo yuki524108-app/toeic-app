@@ -198,6 +198,7 @@ export type MockTestResult = {
   listening: MockTestSectionResult;
   reading: MockTestSectionResult;
   totalScore: number; // 5-990（reading.score + listening.score）
+  size?: "half" | "check"; // 未設定は本番と同じ200問
   // 模試結果の復習画面用の全設問記録。この機能追加より前に保存された履歴には存在しない（任意項目）
   answerRecords?: MockTestAnswerRecord[];
   // 選択肢の並び順の版（src/lib/choiceOrder.ts）。answerRecords の選択肢の番号がどの並び順のものかを表す。
