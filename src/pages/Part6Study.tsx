@@ -1,3 +1,4 @@
+import { TimeLimit, TIME_LIMITS } from "../components/TimeLimit";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import part6Data from "../data/part6.json";
@@ -91,6 +92,7 @@ export default function Part6Study({
 
   return (
     <div className="mx-auto flex max-w-md flex-col px-5 pb-28 pt-8">
+      <TimeLimit key={currentPassage.blanks[0].id} seconds={TIME_LIMITS.part6 * currentPassage.blanks.length} active={!allAnswered} onExpire={() => currentPassage.blanks.forEach((b) => answers[b.id] === undefined && handleSelect(b.id, -1))} />
       <div className="flex items-center justify-between">
         <Link to="/" className="text-sm text-(--color-muted)">
           ← ホーム
@@ -145,7 +147,9 @@ export default function Part6Study({
                   const isSelected = i === selected;
                   let style =
                     "border-(--color-line) bg-(--color-paper-raised) text-(--color-ink)";
-                  if (selected !== undefined) {
+                  if (!allAnswered) {
+                    if (isSelected) style = "border-(--color-gold) bg-(--color-gold-soft) text-(--color-ink)";
+                  } else {
                     if (isCorrectChoice) {
                       style =
                         "border-(--color-correct) bg-(--color-correct-soft) text-(--color-correct)";
@@ -169,7 +173,7 @@ export default function Part6Study({
                   );
                 })}
               </div>
-              {selected !== undefined && (
+              {allAnswered && (
                 <>
                   <Announce
                     message={`空欄 (${bi + 1})。${verdictMessage(

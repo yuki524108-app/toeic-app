@@ -1,3 +1,4 @@
+import { TimeLimit, TIME_LIMITS } from "../TimeLimit";
 import { useState } from "react";
 import type { GrammarQuestion, Word } from "../../types";
 import { BookmarkToggle, NextButton } from "./shared";
@@ -16,12 +17,13 @@ export function WordCard({
   onNext,
 }: QuickCardProps & { word: Word }) {
   const [flipped, setFlipped] = useState(false);
+  const [timedOut, setTimedOut] = useState(false);
 
   function answer(knewIt: boolean, confidence?: "unsure") {
     onAnswer({
       id: word.id,
       level: word.level,
-      correct: knewIt,
+      correct: knewIt && !timedOut,
       title: word.word,
       answer: word.meaning,
       selected: knewIt ? 1 : 0,
@@ -32,6 +34,7 @@ export function WordCard({
 
   return (
     <>
+      <TimeLimit key={word.id} seconds={TIME_LIMITS.word} active={!flipped} onExpire={() => { setTimedOut(true); setFlipped(true); }} />
       <div className="relative mt-8">
         <BookmarkToggle
           id={word.id}
@@ -115,6 +118,7 @@ export function GrammarCard({
 
   return (
     <>
+      <TimeLimit key={question.id} seconds={TIME_LIMITS.grammar} active={selected === null} onExpire={() => handleSelect(-1)} />
       <div className="relative mt-6">
         <BookmarkToggle
           id={question.id}

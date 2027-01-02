@@ -1,3 +1,4 @@
+import { TimeLimit, TIME_LIMITS } from "../components/TimeLimit";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import words from "../data/words.json";
@@ -36,6 +37,7 @@ export default function WordStudy({
 
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
+  const [timedOut, setTimedOut] = useState(false);
   const [sessionCorrect, setSessionCorrect] = useState(0);
   const [format, setFormat] = useState<WordFormat>(loadWordFormat);
 
@@ -54,12 +56,13 @@ export default function WordStudy({
 
   function next() {
     setFlipped(false);
+    setTimedOut(false);
     setIndex((i) => i + 1);
   }
 
   /** カード形式：自己判定の3段階 */
   function handleSelfRating(knewIt: boolean, confidence: AnswerConfidence = "sure") {
-    record(knewIt, confidence);
+    record(knewIt && !timedOut, confidence);
     next();
   }
 
@@ -137,6 +140,9 @@ export default function WordStudy({
         </div>
       )}
 
+      {format === "card" && (
+      <TimeLimit key={current.id} seconds={TIME_LIMITS.word} active={!flipped} onExpire={() => { setTimedOut(true); setFlipped(true); }} />
+      )}
       {format === "card" && (
       <div className="relative mt-8">
         <button

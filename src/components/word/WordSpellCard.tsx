@@ -1,3 +1,4 @@
+import { TimeLimit, TIME_LIMITS } from "../TimeLimit";
 import { useState } from "react";
 import type { AnswerConfidence, Word } from "../../types";
 import { checkSpelling, hasSharedMeaning, spellingPattern } from "../../lib/wordQuiz";
@@ -56,6 +57,7 @@ export function WordSpellCard({
 
   return (
     <div className="mt-6">
+      <TimeLimit key={word.id} seconds={TIME_LIMITS.spell} active={!result} onExpire={giveUp} />
       <div className="rounded-sm border border-(--color-line) bg-(--color-paper-raised) p-6 text-center">
         <p className="text-2xl font-medium text-(--color-ink)">{word.meaning}</p>
         {word.pos && <p className="mt-1 text-xs text-(--color-muted)">[{word.pos}]</p>}

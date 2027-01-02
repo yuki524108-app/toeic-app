@@ -1,3 +1,5 @@
+import { TimeLimit } from "../TimeLimit";
+import { TIME_LIMITS } from "../TimeLimit";
 import { useState } from "react";
 import type { Part6Passage, ReadingPassage } from "../../types";
 import { BookmarkToggle, NextButton } from "./shared";
@@ -43,6 +45,7 @@ export function Part6Card({
 
   return (
     <>
+      <TimeLimit key={passage.blanks[0].id} seconds={TIME_LIMITS.part6 * passage.blanks.length} active={!allAnswered} onExpire={() => passage.blanks.forEach((b, i) => answers[b.id] === undefined && handleSelect(i, -1))} />
       <div className="mt-6 rounded-sm border border-(--color-line) bg-(--color-paper-raised) p-5">
         <p className="text-xs font-medium text-(--color-muted)">Part 6 ・ {passage.title}</p>
         <div className="mt-3 whitespace-pre-line border-t border-(--color-line) pt-3 text-sm leading-relaxed text-(--color-ink-soft)">
@@ -82,17 +85,19 @@ export function Part6Card({
                     key={i}
                     onClick={() => handleSelect(bi, i)}
                     disabled={selected !== undefined}
-                    className={`rounded-sm border px-3 py-2 text-left text-sm transition-colors ${choiceStyle(
-                      selected,
-                      i,
-                      blank.answer
-                    )}`}
+                    className={`rounded-sm border px-3 py-2 text-left text-sm transition-colors ${
+                      allAnswered
+                        ? choiceStyle(selected, i, blank.answer)
+                        : selected === i
+                          ? "border-(--color-gold) bg-(--color-gold-soft) text-(--color-ink)"
+                          : "border-(--color-line) bg-(--color-paper-raised) text-(--color-ink)"
+                    }`}
                   >
                     {choice}
                   </button>
                 ))}
               </div>
-              {selected !== undefined && (
+              {allAnswered && (
                 <div role="region" aria-label="解説">
                   <Announce
                     message={`空欄 (${bi + 1})。${verdictMessage(
@@ -158,6 +163,7 @@ export function ReadingCard({
       </div>
 
       <SetQuestions
+        secondsPerQuestion={TIME_LIMITS.reading}
         questions={passage.questions}
         answers={answers}
         onSelect={handleSelect}

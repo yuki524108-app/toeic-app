@@ -1,3 +1,4 @@
+import { TimeLimit } from "../TimeLimit";
 import type { ReactNode } from "react";
 import { BookmarkToggle, NextButton } from "./shared";
 import { CHOICE_LABELS, choiceStyle } from "./constants";
@@ -8,7 +9,7 @@ import { MissReasonPicker } from "../MissReasonPicker";
 type Question = { id: string; question: string; choices: string[]; answer: number; explanation: string };
 
 /** 1つの文書・音声の設問を並べて出す。正誤と解説は、全問を選んでからまとめて表示する */
-export function SetQuestions({ questions, answers, onSelect, bookmarks, onToggleBookmark, ariaLabels, nextLabel, onNext, after, renderExtra }: {
+export function SetQuestions({ questions, answers, onSelect, bookmarks, onToggleBookmark, ariaLabels, nextLabel, onNext, after, renderExtra, secondsPerQuestion, playing }: {
   questions: Question[];
   answers: Record<string, number>;
   onSelect: (questionIndex: number, choiceIndex: number) => void;
@@ -19,10 +20,19 @@ export function SetQuestions({ questions, answers, onSelect, bookmarks, onToggle
   onNext: () => void;
   after?: ReactNode;
   renderExtra?: (questionIndex: number) => ReactNode;
+  secondsPerQuestion: number;
+  playing?: boolean;
 }) {
   const done = questions.every((q) => answers[q.id] !== undefined);
   return (
     <div className="mt-5 space-y-4">
+      <TimeLimit
+        key={questions[0].id}
+        seconds={secondsPerQuestion * questions.length}
+        active={!done}
+        playing={playing}
+        onExpire={() => questions.forEach((q, i) => answers[q.id] === undefined && onSelect(i, -1))}
+      />
       {questions.map((q, qi) => {
         const selected = answers[q.id];
         return (

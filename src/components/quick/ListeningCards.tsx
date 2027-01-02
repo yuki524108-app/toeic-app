@@ -1,3 +1,5 @@
+import { TimeLimit } from "../TimeLimit";
+import { TIME_LIMITS } from "../TimeLimit";
 import { SetQuestions } from "./SetQuestions";
 import { SetGraphic } from "../SetGraphic";
 import { useState } from "react";
@@ -46,6 +48,7 @@ export function Part1Card({
 
   return (
     <>
+      <TimeLimit key={question.id} seconds={TIME_LIMITS.part1} active={selected === null} onExpire={() => handleSelect(-1)} playing={ttsSupported ? player.isPlaying : undefined} />
       {!ttsSupported && <TtsNotice what="4つの英文をすべて" />}
 
       <div className="relative mt-6">
@@ -155,6 +158,7 @@ export function Part2Card({
 
   return (
     <>
+      <TimeLimit key={question.id} seconds={TIME_LIMITS.part2} active={selected === null} onExpire={() => handleSelect(-1)} playing={ttsSupported ? player.isPlaying : undefined} />
       {!ttsSupported && <TtsNotice what="問題文" />}
 
       <div className="relative mt-6">
@@ -320,6 +324,8 @@ export function Part34Card({
       <SetGraphic graphic={set.graphic} />
 
       <SetQuestions
+        secondsPerQuestion={TIME_LIMITS.part34}
+        playing={ttsSupported ? player.isPlaying : undefined}
         questions={set.questions}
         answers={answers}
         onSelect={handleSelect}

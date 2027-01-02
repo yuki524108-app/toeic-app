@@ -121,10 +121,16 @@ export function saveData(data: AppData): boolean {
   }
 }
 
+/** 今日間違えた問題の解き直しか。直後の正解は覚えた証拠にならないので、記録しない */
+export function isSameDayRetry(previous: ProgressRecord | undefined): boolean {
+  return !!previous && !previous.isCorrect && localDateStr(new Date(previous.lastAnsweredAt)) === todayStr();
+}
+
 export function recordAnswer(
   data: AppData,
   record: ProgressRecord
 ): AppData {
+  if (record.isCorrect && isSameDayRetry(data.progress[record.itemId])) return data;
   const next: AppData = structuredClone(data);
   next.progress[record.itemId] = record;
   next.answerHistory = appendAnswerEvent(next.answerHistory, record);

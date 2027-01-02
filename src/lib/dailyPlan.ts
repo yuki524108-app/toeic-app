@@ -43,11 +43,12 @@ const MIN_SAMPLES_TYPE = 10;
 const MIN_SAMPLES_CATEGORY = 5;
 
 /** セットの構成の目安（問題数に対する割合）。足りない種類は、他の種類で埋める */
+// 新しい問題は4割。復習がたまっていても減らない
 const QUOTA: { reasons: PlanReason[]; ratio: number }[] = [
+  { reasons: ["new"], ratio: 0.4 },
   { reasons: ["leech"], ratio: 0.2 },
-  { reasons: ["dueWrong", "due"], ratio: 0.4 },
-  { reasons: ["weak"], ratio: 0.2 },
-  { reasons: ["new"], ratio: 0.2 },
+  { reasons: ["dueWrong", "due"], ratio: 0.3 },
+  { reasons: ["weak"], ratio: 0.1 },
 ];
 
 /** 解答が少ない問題タイプは、たまたまの不正解で弱点にしない（文法の分野と同じ考え方） */
@@ -256,7 +257,8 @@ export function buildDailyPlan(data: AppData, pools: QuickPools, opts: PlanOptio
     }
   }
   // 2周目：足りない分を、優先順位の順に埋める
-  for (const r of REASON_ORDER) take(buckets.get(r) ?? [], remaining);
+  // 余った枠は新しい問題を先に使う
+  for (const r of ["new" as const, ...REASON_ORDER]) take(buckets.get(r) ?? [], remaining);
 
   // まだ足りない場合は、超過が不足より小さくなるときに限り、収まらなかった1つを足す（すきま時間モードと同じ考え方）
   if (remaining > 0) {

@@ -1,3 +1,4 @@
+import { TimeLimit, TIME_LIMITS } from "../components/TimeLimit";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import listeningPart2Questions from "../data/listeningPart2.json";
@@ -95,6 +96,7 @@ export default function ListeningPart2Study({
 
   return (
     <div className="mx-auto flex max-w-md flex-col px-5 pb-28 pt-8">
+      <TimeLimit key={current.id} seconds={TIME_LIMITS.part2} active={selected === null} onExpire={() => handleSelect(-1)} playing={ttsSupported ? player.isPlaying : undefined} />
       <div className="flex items-center justify-between">
         <Link to="/" className="text-sm text-(--color-muted)">
           ← ホーム

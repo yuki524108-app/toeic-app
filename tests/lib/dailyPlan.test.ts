@@ -49,7 +49,7 @@ describe("今日のおすすめセット: 構成", () => {
     expect(r.total).toBe(10);
     expect(r.breakdown.new).toBe(10);
   });
-  it("苦手・復習・新規が十分にあれば、目安どおり（苦手2・復習4・弱点2・新規2）に混ざる", () => {
+  it("苦手・復習・新規が十分にあれば、目安どおり（苦手2・復習3・弱点1・新規4）に混ざる", () => {
     // 弱点の分野：文法「時制」を5問以上、正答率60%未満で解いている状態にする
     const weakHistory = ids("g", 20).filter((_, i) => i % 2 === 0).map((id) => makeAnswerEvent(rec(id, { isCorrect: false })));
     const okHistory = Array.from({ length: 30 }, (_, i) => makeAnswerEvent(rec(`w${i}`, { isCorrect: true })));
@@ -61,20 +61,20 @@ describe("今日のおすすめセット: 構成", () => {
     const r = plan(data(records, [...okHistory, ...weakHistory]), pools());
     expect(r.total).toBe(10);
     expect(r.breakdown.leech).toBe(2);
-    expect(r.breakdown.dueWrong + r.breakdown.due).toBe(4);
-    expect(r.breakdown.weak).toBe(2);
-    expect(r.breakdown.new).toBe(2);
+    expect(r.breakdown.dueWrong + r.breakdown.due).toBe(3);
+    expect(r.breakdown.weak).toBe(1);
+    expect(r.breakdown.new).toBe(4);
   });
   it("復習の枠が足りないときは、前回間違えた問題を先に出す", () => {
     const records = [...ids("w", 4).map(dueOk), ...ids("g", 4).map(dueWrong)];
     const r = plan(data(records), pools({ word: 4, grammar: 4 }), { count: 4 });
     expect(r.breakdown).toMatchObject({ dueWrong: 4, due: 0 });
   });
-  it("目安の枠で埋まらなかった分は、優先順位の高い種類（苦手→復習→…）から埋める", () => {
+  it("目安の枠で埋まらなかった分は、新しい問題を先に埋める", () => {
     const r = plan(data(ids("w", 3).map(leech)), pools());
     expect(r.total).toBe(10);
-    expect(r.breakdown.leech).toBe(3);   // 苦手の目安は2問だが、残りの枠は苦手を先に埋める
-    expect(r.breakdown.new).toBe(7);
+    expect(r.breakdown.leech).toBe(2);
+    expect(r.breakdown.new).toBe(8);
   });
 });
 

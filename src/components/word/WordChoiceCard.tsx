@@ -1,3 +1,4 @@
+import { TimeLimit, TIME_LIMITS } from "../TimeLimit";
 import { useState } from "react";
 import type { AnswerConfidence, Word } from "../../types";
 import { buildMeaningChoices } from "../../lib/wordQuiz";
@@ -46,6 +47,7 @@ export function WordChoiceCard({
 
   return (
     <div className="mt-6">
+      <TimeLimit key={word.id} seconds={TIME_LIMITS.word} active={selected === null} onExpire={() => pick(-1)} />
       <div className="rounded-sm border border-(--color-line) bg-(--color-paper-raised) p-6 text-center">
         <p className="font-(family-name:--font-display) text-4xl font-medium text-(--color-ink)">
           {word.word}

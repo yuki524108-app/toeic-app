@@ -1,3 +1,4 @@
+import { TIME_LIMITS } from "../components/TimeLimit";
 import { SetQuestions } from "../components/quick/SetQuestions";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -146,6 +147,8 @@ export default function ListeningPart34Study({
       <SetGraphic graphic={currentSet.graphic} />
 
       <SetQuestions
+        secondsPerQuestion={TIME_LIMITS.part34}
+        playing={ttsSupported ? player.isPlaying : undefined}
         key={currentSet.id}
         questions={currentSet.questions}
         answers={answers}

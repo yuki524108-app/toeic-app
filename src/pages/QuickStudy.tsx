@@ -197,9 +197,12 @@ export default function QuickStudy({
     onAnswer(
       updateProgress(a.id, q.kind, a.level, a.correct, data.progress[a.id], a.confidence)
     );
-    const next = [...results, { ...a, q }];
-    setResults(next);
-    if (queue) saveQuickSession(queue, next);
+    // 時間切れでは複数の設問がまとめて届くので、直前の値に足していく
+    setResults((prev) => {
+      const next = [...prev, { ...a, q }];
+      if (queue) saveQuickSession(queue, next);
+      return next;
+    });
   }
 
   /** 次の出題単位へ進む。最後まで終えたら、再開するものがなくなるので保存を消す */
@@ -410,6 +413,11 @@ export default function QuickStudy({
             >
               間違えた問題をもう一度（{totalQuestions(retryItems)}問）
             </button>
+          )}
+          {missed.length > 0 && (
+            <p className="text-center text-xs text-(--color-muted)">
+              今日の解き直しは、正答率や復習の予定に反映されません。
+            </p>
           )}
           <button
             onClick={() =>

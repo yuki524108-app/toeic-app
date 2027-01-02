@@ -1,3 +1,4 @@
+import { TIME_LIMITS } from "../components/TimeLimit";
 import { SetQuestions } from "../components/quick/SetQuestions";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -115,6 +116,7 @@ export default function ReadingStudy({
       </div>
 
       <SetQuestions
+        secondsPerQuestion={TIME_LIMITS.reading}
         key={currentPassage.id}
         questions={currentPassage.questions}
         answers={answers}
